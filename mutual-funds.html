@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><script>/* V1: signed-in pages only; the landing, sign-up and setup live at index.html */(function(){try{if(!localStorage.getItem('apv1-user')||!localStorage.getItem('apv1-profile'))location.replace('index.html')}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mutual funds · AlphaPad</title>
+<script>try{var t=localStorage.getItem('today-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..900;1,400;1,500&display=swap">
+<style>
+:root{
+  --white:#FFFFFF;--teal:#00C99A;--amber:#F0A04B;--red:#E05252;--blue:#3282E8;
+  --indigo-500:#3F5BD9;--indigo-600:#3452C9;
+  --slate-50:#F8FAFC;--slate-200:#CBD5E1;--slate-400:#8793A5;--slate-500:#7B8799;--slate-600:#63758F;
+  --navy-600:#34445B;--navy-700:#252F3F;--navy-800:#1D2432;--navy-850:#171B26;--navy-900:#101827;
+  --space-2:2px;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;
+  --space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;
+  --radius-6:6px;--radius-8:8px;--radius-12:12px;--radius-16:16px;--radius-20:20px;--radius-pill:9999px;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --type-display:600 48px/1.15 var(--font-sans);   --ls-display:-1px;
+  --type-headline-lg:600 36px/1.2 var(--font-sans);--ls-headline-lg:-0.7px;
+  --type-headline-md:600 24px/1.25 var(--font-sans);--ls-headline-md:-0.3px;
+  --type-title:600 18px/1.3 var(--font-sans);      --ls-title:-0.1px;
+  --type-body-lg:400 18px/1.5 var(--font-sans);
+  --type-body-md:400 14px/1.5 var(--font-sans);
+  --type-label:500 14px/1.4 var(--font-sans);
+  --type-caption:400 12px/1.4 var(--font-sans);
+  --type-data:500 14px/1.4 var(--font-sans);
+  --type-eyebrow:600 12px/1.2 var(--font-sans);    --ls-eyebrow:1.2px;
+}
+:root,:root[data-theme="dark"]{color-scheme:dark;
+  --surface-canvas:var(--navy-900);--surface-raised:var(--navy-850);--surface-elevated:var(--navy-800);
+  --surface-glass:rgba(255,255,255,.06);--surface-hover:rgba(63,91,217,.15);--surface-hover-stroke:rgba(63,91,217,.30);
+  --text-primary:var(--slate-50);--text-secondary:var(--slate-200);--text-tertiary:var(--slate-400);--text-disabled:var(--slate-600);
+  --border-decorative:var(--navy-700);--border-control:var(--slate-400);--border-glass:rgba(255,255,255,.12);
+  --focus-outer:var(--slate-200);
+  --action-primary:var(--indigo-500);--action-hover:var(--indigo-600);--action-on-primary:var(--white);
+  --fin-positive:var(--teal);--fin-negative:var(--slate-500);
+  --fin-positive-soft:rgba(0,201,154,.12);--fin-negative-soft:rgba(123,135,153,.12);
+  --fb-warning:var(--amber);--fb-error:var(--red);--fb-info:var(--blue);
+  --fb-warning-soft:rgba(240,160,75,.12);--fb-error-soft:rgba(224,82,82,.12);--fb-info-soft:rgba(50,130,232,.12);
+  --indigo-soft:rgba(63,91,217,.12);
+  --scrim:rgba(16,24,39,.72);--text-on-positive:var(--navy-900);--text-on-warning:var(--navy-900);
+  --fig-pos:var(--teal);--fig-neg:var(--slate-500);}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}}
+:root[data-theme="light"]{color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}
+html{background:var(--surface-canvas)}
+
+</style>
+<style>/* V1 desktop sidebar */
+html.v1sb body{padding-left:224px!important}
+.v1sb-n{position:fixed;left:0;top:0;bottom:0;width:224px;z-index:60;display:flex;flex-direction:column;gap:14px;padding:18px 12px;overflow-y:auto;background:var(--surface-raised,#171B26);border-right:1px solid var(--border-decorative,#252F3F);font:500 14px/1.2 Inter,system-ui,sans-serif}
+.v1sb-n .wm{display:block;padding:4px 10px 8px;font:800 21px/1 Inter,sans-serif;letter-spacing:-.4px;color:var(--text-primary,#F8FAFC);text-decoration:none}.v1sb-n .wm span{color:#3F5BD9}
+html[data-theme="dark"] .v1sb-n .wm span{color:#A9B8F5}
+.v1sb-n nav{display:flex;flex-direction:column;gap:2px}
+.v1sb-n a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--text-secondary,#CBD5E1);text-decoration:none}
+.v1sb-n a:hover{background:var(--surface-hover,rgba(63,91,217,.15));color:var(--text-primary,#F8FAFC)}
+.v1sb-n a.on{background:rgba(63,91,217,.18);color:var(--text-primary,#F8FAFC);box-shadow:inset 3px 0 0 #3F5BD9}
+.v1sb-n svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v1sb-n .eb{padding:6px 10px 2px;font:600 11px/1 Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary,#8793A5)}
+.v1sb-n .ext a{padding:6px 10px;font-size:13px}
+.v1sb-n .me{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border-decorative,#252F3F);padding-top:10px}
+.v1sb-n .me b{padding:0 10px 4px;color:var(--text-primary,#F8FAFC);font-weight:600}
+.v1sb-n .me a{padding:6px 10px;font-size:13px}
+html.v1sb .rail{display:none!important}
+@media (max-width:900px){html.v1sb body{padding-left:0!important}.v1sb-n{display:none}}
+</style><link rel="stylesheet" href="studio.css?v=5">
+</head>
+<body>
+<style>
+html{background:var(--surface-canvas)}body{margin:0;background:var(--surface-canvas);color:var(--text-primary);font:var(--type-body-md);-webkit-font-smoothing:antialiased}*{box-sizing:border-box}button,input{font-family:var(--font-sans)}
+.mf{max-width:1240px;margin:0 auto;padding:28px 32px 48px;display:grid;gap:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-decorative);border-radius:20px;padding:22px 24px}
+.eb{font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-tertiary)}
+.hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.hd h2{font:var(--type-title);letter-spacing:var(--ls-title);margin:0}.hd .sp{flex:1}.hd small{color:var(--text-tertiary)}
+.muted{color:var(--text-tertiary)}.fine{font:var(--type-caption);color:var(--text-tertiary);margin:10px 0 0}
+a{color:#A9B8F5;text-decoration:none}:root[data-theme="light"] a{color:var(--indigo-500)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:10px;border:0;background:var(--action-primary);color:#fff;font:600 14px var(--font-sans);cursor:pointer;text-decoration:none!important}
+.btn.g{background:var(--surface-glass);color:var(--text-primary);border:1px solid var(--border-decorative)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:28px 30px;border-radius:24px;background:radial-gradient(90% 120% at 100% 0%,rgba(0,201,154,.16),rgba(0,201,154,0) 55%),radial-gradient(80% 120% at 0% 100%,rgba(63,91,217,.22),rgba(63,91,217,0) 60%),var(--surface-raised)}
+.hero h1{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);margin:8px 0 8px}
+.hero p{color:var(--text-secondary);font:var(--type-body-lg);margin:0 0 18px;max-width:560px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.hstat div{padding:14px 16px;border-radius:14px;background:var(--surface-glass);border:1px solid var(--border-decorative)}
+.hstat small{display:block;color:var(--text-tertiary);font:var(--type-caption)}.hstat b{font:700 22px/1.2 var(--font-sans);font-variant-numeric:tabular-nums}
+.hstat b.u{color:var(--teal)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fc{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--surface-canvas);border:1px solid var(--border-decorative);color:var(--text-primary)!important}
+.fc:hover{border-color:var(--surface-hover-stroke);background:var(--surface-hover)}
+.fch{display:flex;gap:10px;align-items:center}
+.fca{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 12px var(--font-sans);color:#fff}
+.fca.i{background:#3F5BD9}.fca.a{background:#F0A04B;color:#101827}.fca.b{background:#3282E8}.fca.t{background:#00C99A;color:#101827}
+.fcn b{display:block;font:600 14px/1.25 var(--font-sans)}.fcn small{color:var(--text-tertiary);font:var(--type-caption)}
+.fcm{display:flex;justify-content:space-between;font:var(--type-caption);color:var(--text-tertiary)}.fcm b{display:block;color:var(--text-primary);font:600 13px var(--font-sans)}
+.fcr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fcr span{padding:8px;border-radius:10px;background:var(--surface-glass);text-align:center}.fcr small{display:block;color:var(--text-tertiary);font:var(--type-caption)}
+.fcr b{font:700 14px var(--font-sans);font-variant-numeric:tabular-nums}.fcr b.u{color:var(--teal)}
+:root[data-theme="light"] .fcr b.u,:root[data-theme="light"] .hstat b.u{color:#087060}
+.bar3{height:6px;border-radius:9999px;background:var(--surface-glass);overflow:hidden}.bar3 i{display:block;height:100%;background:var(--teal);border-radius:9999px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:14px;border:1px solid var(--border-decorative);background:var(--surface-canvas);color:var(--text-primary);cursor:pointer;text-align:left;font:inherit}
+.gl span{font-size:24px}.gl b{font:600 13px var(--font-sans)}.gl small{color:var(--text-tertiary);font:var(--type-caption)}
+.gl[aria-pressed=true],.gl:hover{border-color:var(--action-primary);background:var(--surface-hover)}
+.rg{display:block;margin:0 0 16px}.rg>span{display:flex;justify-content:space-between;margin-bottom:8px}.rg b{font:500 13px var(--font-sans);color:var(--text-secondary)}.rg em{font:700 15px var(--font-sans);font-style:normal;font-variant-numeric:tabular-nums}
+.rg input{width:100%;accent-color:#3F5BD9}
+.gout{padding:16px;border-radius:14px;background:radial-gradient(120% 100% at 100% 0%,rgba(0,201,154,.16),rgba(0,201,154,0) 60%),var(--surface-canvas);border:1px solid rgba(0,201,154,.3)}
+.gout small{display:block;color:var(--text-tertiary)}.gout b{display:block;font:800 32px/1.2 var(--font-sans);letter-spacing:-.6px;margin:4px 0;font-variant-numeric:tabular-nums}
+.sipgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.sipr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.sipr div{padding:12px;border-radius:12px;background:var(--surface-glass)}
+.sipr small{display:block;color:var(--text-tertiary);font:var(--type-caption)}.sipr b{font:700 18px var(--font-sans);font-variant-numeric:tabular-nums}.sipr b.u{color:var(--teal)}
+.chart svg{width:100%;height:200px;display:block}
+.key{display:flex;gap:16px;font:var(--type-caption);color:var(--text-tertiary);margin-top:6px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--slate-500)}.key i.g{background:var(--teal)}
+.cmp{display:grid;gap:10px}
+.cmp div{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:12px}
+.cmp span small{color:var(--text-tertiary);margin-left:6px}
+.cmp i{height:12px;border-radius:9999px;background:var(--surface-glass);overflow:hidden}.cmp em{display:block;height:100%;border-radius:9999px;background:var(--slate-500)}
+.cmp .hi em{background:linear-gradient(90deg,#3F5BD9,#00C99A)}.cmp .hi span{font-weight:700}
+.cmp b{text-align:right;font-variant-numeric:tabular-nums}
+.ctab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:20px;background:linear-gradient(120deg,rgba(63,91,217,.35),rgba(0,201,154,.18));border:1px solid rgba(63,91,217,.4)}
+.ctab b{font:var(--type-title)}.ctab small{display:block;color:var(--text-secondary)}
+@media (max-width:1200px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.row2,.sipgrid,.hero{grid-template-columns:1fr}.goals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main class="mf" id="mf"></main>
+<script>
+(function(){
+var ESC=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var MFS='https://mfview.springpad.in/signup',MFU='https://mf.springpad.in/';
+var MFT={cat:'Equity: Flexi Cap',asof:'19 Nov 2026',funds:[
+  {n:'ITI Flexi Cap Fund',ab:['ITI','i'],l:'17 Feb 2023',aum:1619.63,r:[12.75,16.91,null]},
+  {n:'Taurus Flexi Cap Fund',ab:['TA','a'],l:'29 Jan 1994',aum:374.13,r:[10.36,12.64,10.86]},
+  {n:'Bank of India Flexi Cap Fund',ab:['BOI','b'],l:'5 Jun 2020',aum:3133.66,r:[9.85,16.29,14.68]},
+  {n:'360 ONE FlexiCap Fund',ab:['360','t'],l:'4 Jun 2023',aum:2197.45,r:[7.75,15.72,null]}]};
+var GOALS=[['🎓','Child education',2500000,12],['📈','Wealth creation',10000000,20],['💍','Kids marriage',3000000,18],['🏖️','Retirement',20000000,25],['🚗','Buying a car',1000000,4],['✈️','Vacation',300000,2],['🏠','Property',5000000,10],['🎯','Other goal',1000000,5]];
+function rup(v){v=Math.round(v);return v>=1e7?'₹'+(v/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(2).replace(/\.?0+$/,'')+' L':'₹'+v.toLocaleString('en-IN')}
+function fv(m,y,r){var i=r/1200,n=y*12;return i?m*((Math.pow(1+i,n)-1)/i)*(1+i):m*n}
+function need(t,y,r){return t/fv(1,y,r)}
+var FM={m:function(v){return '₹'+(+v).toLocaleString('en-IN')},y:function(v){return v+' yrs'},r:function(v){return v+'%'},t:function(v){return rup(+v)}};
+function rng(f,name,lab,min,max,step,val){return '<label class="rg"><span><b>'+lab+'</b><em data-rv="'+f+name+'">'+FM[name](val)+'</em></span><input type="range" data-f="'+f+'" name="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>'}
+var st={g:0,t:GOALS[0][2],gy:GOALS[0][3],gr:12,m:5000,y:10,r:12};
+function goalOut(){var n=need(st.t,st.gy,st.gr);return '<div class="gout"><small>You need a monthly SIP of about</small><b>'+rup(n)+'</b><small>to reach '+rup(st.t)+' in '+st.gy+' years at '+st.gr+'% a year. You put in '+rup(n*st.gy*12)+'.</small></div><div style="margin-top:12px"><a class="btn" href="'+MFS+'" target="_blank" rel="noopener">Start this SIP ↗</a></div>'}
+function chart(m,y,r){var W=560,H=200,P=6,pts=[],inv=[],mx=fv(m,y,r);for(var k=0;k<=y;k++){pts.push(fv(m,k,r));inv.push(m*12*k)}
+  var X=function(i){return P+i*(W-2*P)/y},Y=function(v){return H-18-(v/mx)*(H-34)};
+  var line=function(a){return a.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')};
+  var area='M'+X(0)+','+Y(0)+' L'+line(pts).replace(/ /g,' L')+' L'+X(y)+','+Y(0)+'Z';
+  var ticks=[0,Math.round(y/2),y].map(function(k){return '<text x="'+X(k)+'" y="'+(H-2)+'" font-size="11" fill="var(--text-tertiary)" text-anchor="'+(k===0?'start':k===y?'end':'middle')+'" font-family="Inter">Year '+k+'</text>'}).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="SIP growth over '+y+' years: invested '+rup(m*12*y)+', value '+rup(mx)+'"><defs><linearGradient id="mfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00C99A" stop-opacity=".35"/><stop offset="1" stop-color="#00C99A" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+area+'" fill="url(#mfg)"/><polyline points="'+line(inv)+'" fill="none" stroke="var(--slate-500)" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="'+line(pts)+'" fill="none" stroke="#00C99A" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'+
+    '<circle cx="'+X(y)+'" cy="'+Y(mx)+'" r="4" fill="#00C99A"/>'+ticks+'</svg>'}
+function sipOut(){var v=fv(st.m,st.y,st.r),inv=st.m*st.y*12;return '<div class="sipr"><div><small>You invest</small><b>'+rup(inv)+'</b></div><div><small>Estimated gain</small><b class="u">'+rup(v-inv)+'</b></div><div><small>Total value</small><b>'+rup(v)+'</b></div></div><div class="chart">'+chart(st.m,st.y,st.r)+'</div><div class="key"><span><i></i>Invested</span><span><i class="g"></i>Value</span></div>'}
+function render(){var F=MFT.funds,cmp=[['Bank savings',3],['Fixed deposit',6],['Gold',9],['Sensex',11],['Mutual fund',15]].map(function(x){return [x[0],x[1],fv(5000,25,x[1])]}),cmx=cmp[cmp.length-1][2];
+  document.getElementById('mf').innerHTML=
+  '<section class="hero"><div><span class="eb">Mutual funds · SIPs</span><h1>Grow your money, one SIP at a time.</h1><p>Top-rated funds, a goal planner and a SIP calculator. Start a SIP in a few minutes with AlphaPad.</p><div class="cta"><a class="btn" href="'+MFS+'" target="_blank" rel="noopener">Start a SIP ↗</a><a class="btn g" href="#goal">Plan a goal</a></div></div>'+
+    '<div class="hstat"><div><small>Top 3-year return, '+ESC(MFT.cat)+'</small><b class="u">16.91%</b></div><div><small>Funds compared on mf.springpad.in</small><b>70+ categories</b></div><div><small>₹5,000 a month for 25 years at 12%</small><b>'+rup(fv(5000,25,12))+'</b></div><div><small>Minimum SIP</small><b>₹500</b></div></div></section>'+
+  '<section class="card"><div class="hd"><h2>Top performing funds</h2><span class="eb" style="margin-left:8px">'+ESC(MFT.cat)+'</span><span class="sp"></span><a href="'+MFU+'" target="_blank" rel="noopener">All categories ↗</a></div><div class="fgrid">'+
+    F.map(function(f){var r=function(v){return v==null?'<b>–</b>':'<b class="u">'+v.toFixed(2)+'%</b>'};return '<a class="fc" href="'+MFU+'" target="_blank" rel="noopener"><span class="fch"><span class="fca '+f.ab[1]+'">'+f.ab[0]+'</span><span class="fcn"><b>'+ESC(f.n)+'</b><small>Regular · Growth</small></span></span><span class="fcm"><span>Launched<b>'+f.l+'</b></span><span style="text-align:right">AUM<b>₹'+Math.round(f.aum).toLocaleString('en-IN')+' Cr</b></span></span><span class="fcr"><span><small>1Y</small>'+r(f.r[0])+'</span><span><small>3Y</small>'+r(f.r[1])+'</span><span><small>5Y</small>'+r(f.r[2])+'</span></span><span class="bar3" title="3-year return"><i style="width:'+(f.r[1]/17*100).toFixed(0)+'%"></i></span></a>'}).join('')+
+    '</div><p class="fine">Returns as listed on mf.springpad.in on '+MFT.asof+', from AMFI NAVs. Past returns do not promise future returns.</p></section>'+
+  '<div class="row2"><section class="card" id="goal"><div class="hd"><h2>Plan a goal</h2><span class="sp"></span><small>pick one</small></div><div class="goals">'+GOALS.map(function(g,i){return '<button type="button" class="gl" data-goal="'+i+'" aria-pressed="'+(st.g===i)+'"><span aria-hidden="true">'+g[0]+'</span><b>'+g[1]+'</b><small>'+rup(g[2])+' · '+g[3]+' yrs</small></button>'}).join('')+'</div></section>'+
+    '<section class="card"><div class="hd"><h2>'+GOALS[st.g][0]+' '+GOALS[st.g][1]+'</h2></div>'+rng('g','t','Goal amount',100000,50000000,100000,st.t)+rng('g','y','In',1,40,1,st.gy)+rng('g','r','Expected return',4,20,0.5,st.gr)+'<div id="gout">'+goalOut()+'</div></section></div>'+
+  '<section class="card"><div class="hd"><h2>SIP calculator</h2><span class="sp"></span><small>an estimate, not a promise</small></div><div class="sipgrid"><div>'+rng('s','m','Monthly SIP',500,100000,500,st.m)+rng('s','y','For',1,40,1,st.y)+rng('s','r','Expected return',4,20,0.5,st.r)+'</div><div id="sipo">'+sipOut()+'</div></div></section>'+
+  '<section class="card"><div class="hd"><h2>₹5,000 a month for 25 years</h2><span class="sp"></span><small>where it grows to</small></div><div class="cmp">'+cmp.map(function(c){return '<div class="'+(c[0]==='Mutual fund'?'hi':'')+'"><span>'+c[0]+'<small>@'+c[1]+'%</small></span><i><em style="width:'+(c[2]/cmx*100).toFixed(1)+'%"></em></i><b>'+rup(c[2])+'</b></div>'}).join('')+'</div><p class="fine">Illustrative rates, not a promise of returns.</p></section>'+
+  '<section class="ctab"><span><b>Start a SIP with AlphaPad</b><small>Mutual fund distribution by Springpad · AMFI-registered, ARN-256518</small></span><a class="btn" href="'+MFS+'" target="_blank" rel="noopener">Sign up ↗</a></section>'+
+  '<p class="fine">Mutual fund investments are subject to market risks, read all scheme-related documents carefully. Springpad is an AMFI-registered mutual fund distributor (ARN-256518) and earns commission on distribution; this is not investment advice. NAVs: <a href="https://www.amfiindia.com/net-asset-value" target="_blank" rel="noopener">AMFI ↗</a></p>'}
+render();
+document.addEventListener('click',function(e){var b=e.target.closest('[data-goal]');if(!b)return;var g=GOALS[+b.dataset.goal];st.g=+b.dataset.goal;st.t=g[2];st.gy=g[3];var y=scrollY;render();scrollTo(0,y)});
+document.addEventListener('input',function(e){var f=e.target;if(f.type!=='range')return;var v=+f.value;
+  if(f.dataset.f==='g'){st[f.name==='t'?'t':f.name==='y'?'gy':'gr']=v;document.getElementById('gout').innerHTML=goalOut()}else{st[f.name]=v;document.getElementById('sipo').innerHTML=sipOut()}
+  var em=document.querySelector('[data-rv="'+f.dataset.f+f.name+'"]');if(em)em.textContent=FM[f.name](v)});
+})();
+</script>
+
+<script>(function(){document.documentElement.classList.add("v1sb");var n=document.createElement("aside");n.className="v1sb-n";n.setAttribute("aria-label","AlphaPad");n.innerHTML='<a class="wm" href="idea-b.html" aria-label="AlphaPad home">α<span>lphaPad</span></a><nav aria-label="Main"><a href="idea-b.html" data-k="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Today</span></a><a href="idea-b-dashboard.html" data-k="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></a><a href="idea-b-dashboard.html#tc" data-k="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 6-6 4 4 6-6"/><path d="M15 7h5v5"/></svg><span>Trade calls</span></a><a href="#chain" data-k="chain" data-act="chain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg><span>Option chain</span></a><a href="#risk" data-k="risk" data-act="risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Risk Studio</span></a><a href="today-demo-2026-11-12.html#brief" data-k="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><span>Today’s brief</span></a><a href="today-demo-2026-11-12.html#markets" data-k="markets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Markets</span></a><a href="mutual-funds.html" data-k="mf" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><span>Mutual funds</span></a><a href="today-demo-2026-11-12.html#ipos" data-k="ipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11zM9 20v-6h6v6"/></svg><span>IPOs</span></a><a href="today-demo-2026-11-12.html#learn" data-k="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Learn</span></a><a href="idea-b-journal.html" data-k="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><span>Journal</span></a><a href="#rewards" data-k="rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Rewards</span></a></nav><div class="ext"><div class="eb">On AlphaPad</div><a href="https://dev.alphapad.in/baskets" target="_blank" rel="noopener">Baskets ↗</a><a href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio ↗</a><a href="https://dev.alphapad.in/lms" target="_blank" rel="noopener">LMS ↗</a></div><div class="me"><b id="v1sbName">Trader</b><a href="index.html#sources">Data sources</a><a href="#" data-v1logout>Log out</a></div>';try{var u=JSON.parse(localStorage.getItem("apv1-user"))||{};if(u.name)n.querySelector("#v1sbName").textContent=u.name}catch(e){}function mark(){var h=location.pathname.split("/").pop()+location.hash;n.querySelectorAll("nav a").forEach(function(a){var on=a.getAttribute("href")===h||(!/#/.test(a.getAttribute("href"))&&a.getAttribute("href")===location.pathname.split("/").pop()&&!location.hash);if(a.dataset.k==='mf'&&!location.hash)on=true;a.classList.toggle("on",on)})}document.body.insertBefore(n,document.body.firstChild);mark();addEventListener("hashchange",mark);/* dashboard cards by hash: #tc trade calls, #fo F&O, #bk baskets, #jr journal, #wh filings */var MAP={tc:".hg-tc",fo:".hg-fo",bk:".hg-bk",jr:"#journal",wh:"#happening"};function go(d){var k=location.hash.slice(1),el=MAP[k]&&document.querySelector(MAP[k]);if(!el)return;setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});el.animate&&el.animate([{boxShadow:"0 0 0 3px rgba(63,91,217,.8)"},{boxShadow:"0 0 0 0 rgba(63,91,217,0)"}],{duration:1600})},d||60)}addEventListener("hashchange",function(){go()});if(location.hash)go(1800);document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||a.target)return;var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash&&MAP[u.hash.slice(1)]&&u.hash===location.hash){e.preventDefault();go()}});function apLogout(){try{['apv1-user','apv1-profile','ap-profile'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.replace('index.html')}document.addEventListener('click',function(e){if(e.target.closest('[data-v1logout]')){e.preventDefault();apLogout()}});})();</script><script src="studio.js?v=5"></script></body>
+</html>
