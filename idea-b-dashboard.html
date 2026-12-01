@@ -1448,7 +1448,7 @@ html.idea-dash #happening .wh-g{grid-template-columns:repeat(auto-fit,minmax(260
 .dbar .sub em{font-style:normal;color:var(--amber)}
 .dbar{padding:4px 2px 0}.dbar-t{align-items:center;flex-wrap:nowrap}.dbar h2{font-size:21px;white-space:nowrap}.dbar .sub{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbar .sp{display:none}
 .dvw-k{font:600 10px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);padding-right:8px;margin-right:2px;border-right:1px solid var(--border-decorative)}
-.dbrief{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:9999px;background:var(--action-primary);color:#fff!important;font:600 13px/1 var(--font-sans);text-decoration:none!important;white-space:nowrap}.dbrief:hover{background:var(--action-hover)}.dbrief{border:0;cursor:pointer;margin-left:auto!important}
+.dbrief{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:9999px;background:var(--action-primary);color:#fff!important;font:600 13px/1 var(--font-sans);text-decoration:none!important;white-space:nowrap}.dbrief:hover{background:var(--action-hover)}.dbrief{border:0;cursor:pointer}.dbar .dvw-m{left:auto;right:0}.dbar .dbar-t{width:100%}.dbar .dvw{margin-left:auto}
 .bp-card{max-width:560px}.bp-top{display:flex;align-items:center;gap:12px}.bp-eb{flex:1;font:600 12px/1.3 var(--font-sans);letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary)}
 .bp-x{width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--text-secondary);cursor:pointer;font-size:15px}.bp-x:hover{background:var(--surface-glass)}
 .bp-line{margin:10px 0 18px;font:600 19px/1.4 var(--font-sans);color:var(--text-primary)}.bp-h{font:600 12px/1.3 var(--font-sans);letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:8px}
@@ -1780,8 +1780,8 @@ addEventListener('DOMContentLoaded',function(){
   /* title row with a view dropdown */
   var bar=document.createElement('div');bar.className='dbar';$('.hg-s').insertAdjacentElement('afterend',bar);
   function renderBar(){var p=presetById(S.active);
-    bar.innerHTML='<div class="dbar-t"><h2>Your dashboard</h2><div class="dvw"><button type="button" class="dvw-b" aria-haspopup="menu" aria-expanded="false"><span class="dvw-k">Screen</span>'+viewName()+'<span aria-hidden="true">▾</span></button><div class="dvw-m" role="menu" hidden></div></div>'+
-      (edited()?'<span class="sub"><em>edited</em> <button type="button" class="dlink" data-act="reset">Reset</button></span>':'')+'<span class="sp"></span>'+streak()+'</div>'}
+    bar.innerHTML='<div class="dbar-t"><h2>Your dashboard</h2>'+streak()+'<span class="sp"></span>'+
+      (edited()?'<span class="sub"><em>edited</em> <button type="button" class="dlink" data-act="reset">Reset</button></span>':'')+'<div class="dvw"><button type="button" class="dvw-b" aria-haspopup="menu" aria-expanded="false"><span class="dvw-k">Screen</span>'+viewName()+'<span aria-hidden="true">▾</span></button><div class="dvw-m" role="menu" hidden></div></div></div>'}
   /* the full streak strip belongs to the landing page; here it shrinks to one pill */
   function streak(){var st=$('.stk-strip');if(!st)return '';var n=((($('.ss-n',st)||{}).textContent||'').match(/\d+/)||[''])[0];
     var g=(($('.stk-goal',st)||{}).textContent||'').replace(/Learn.*$/,'').replace(/[·\s]+$/,'').trim(),rk=(($('.lb-pill',st)||{}).textContent||'').replace(/\s+/g,' ').trim();
