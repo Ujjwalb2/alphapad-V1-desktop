@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><script>/* V1: signed-in pages only; the landing, sign-up and setup live at index.html */(function(){try{if(!localStorage.getItem('apv1-user')||!localStorage.getItem('apv1-profile'))location.replace('index.html')}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPOs · AlphaPad</title>
+<script>try{var t=localStorage.getItem('today-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..900;1,400;1,500&display=swap">
+<style>
+:root{
+  --white:#FFFFFF;--teal:#00C99A;--amber:#F0A04B;--red:#E05252;--blue:#3282E8;
+  --indigo-500:#3F5BD9;--indigo-600:#3452C9;
+  --slate-50:#F8FAFC;--slate-200:#CBD5E1;--slate-400:#8793A5;--slate-500:#7B8799;--slate-600:#63758F;
+  --navy-600:#34445B;--navy-700:#252F3F;--navy-800:#1D2432;--navy-850:#171B26;--navy-900:#101827;
+  --space-2:2px;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;
+  --space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;
+  --radius-6:6px;--radius-8:8px;--radius-12:12px;--radius-16:16px;--radius-20:20px;--radius-pill:9999px;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --type-display:600 48px/1.15 var(--font-sans);   --ls-display:-1px;
+  --type-headline-lg:600 36px/1.2 var(--font-sans);--ls-headline-lg:-0.7px;
+  --type-headline-md:600 24px/1.25 var(--font-sans);--ls-headline-md:-0.3px;
+  --type-title:600 18px/1.3 var(--font-sans);      --ls-title:-0.1px;
+  --type-body-lg:400 18px/1.5 var(--font-sans);
+  --type-body-md:400 14px/1.5 var(--font-sans);
+  --type-label:500 14px/1.4 var(--font-sans);
+  --type-caption:400 12px/1.4 var(--font-sans);
+  --type-data:500 14px/1.4 var(--font-sans);
+  --type-eyebrow:600 12px/1.2 var(--font-sans);    --ls-eyebrow:1.2px;
+}
+:root,:root[data-theme="dark"]{color-scheme:dark;
+  --surface-canvas:var(--navy-900);--surface-raised:var(--navy-850);--surface-elevated:var(--navy-800);
+  --surface-glass:rgba(255,255,255,.06);--surface-hover:rgba(63,91,217,.15);--surface-hover-stroke:rgba(63,91,217,.30);
+  --text-primary:var(--slate-50);--text-secondary:var(--slate-200);--text-tertiary:var(--slate-400);--text-disabled:var(--slate-600);
+  --border-decorative:var(--navy-700);--border-control:var(--slate-400);--border-glass:rgba(255,255,255,.12);
+  --focus-outer:var(--slate-200);
+  --action-primary:var(--indigo-500);--action-hover:var(--indigo-600);--action-on-primary:var(--white);
+  --fin-positive:var(--teal);--fin-negative:var(--slate-500);
+  --fin-positive-soft:rgba(0,201,154,.12);--fin-negative-soft:rgba(123,135,153,.12);
+  --fb-warning:var(--amber);--fb-error:var(--red);--fb-info:var(--blue);
+  --fb-warning-soft:rgba(240,160,75,.12);--fb-error-soft:rgba(224,82,82,.12);--fb-info-soft:rgba(50,130,232,.12);
+  --indigo-soft:rgba(63,91,217,.12);
+  --scrim:rgba(16,24,39,.72);--text-on-positive:var(--navy-900);--text-on-warning:var(--navy-900);
+  --fig-pos:var(--teal);--fig-neg:var(--slate-500);}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}}
+:root[data-theme="light"]{color-scheme:light;
+  --surface-canvas:var(--slate-50);--surface-raised:var(--white);--surface-elevated:var(--white);
+  --text-primary:var(--navy-900);--text-secondary:var(--navy-600);--text-tertiary:var(--navy-600);--text-disabled:var(--slate-400);
+  --border-decorative:var(--slate-200);--border-control:var(--slate-600);--focus-outer:var(--indigo-500);--scrim:rgba(16,24,39,.55);
+  --fig-pos:var(--text-primary);--fig-neg:var(--text-primary);}
+html{background:var(--surface-canvas)}
+
+</style>
+<style>/* V1 desktop sidebar */
+.v1sb-n{position:fixed;left:0;top:0;bottom:0;width:224px;z-index:60;display:flex;flex-direction:column;gap:14px;padding:18px 12px;overflow-y:auto;background:var(--surface-raised,#171B26);border-right:1px solid var(--border-decorative,#252F3F);font:500 14px/1.2 Inter,system-ui,sans-serif}
+.v1sb-n .wm{display:block;padding:4px 10px 8px;font:800 21px/1 Inter,sans-serif;letter-spacing:-.4px;color:var(--text-primary,#F8FAFC);text-decoration:none}.v1sb-n .wm span{color:#3F5BD9}
+html[data-theme="dark"] .v1sb-n .wm span{color:#A9B8F5}
+.v1sb-n nav{display:flex;flex-direction:column;gap:2px}
+.v1sb-n a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--text-secondary,#CBD5E1);text-decoration:none}
+.v1sb-n a:hover{background:var(--surface-hover,rgba(63,91,217,.15));color:var(--text-primary,#F8FAFC)}
+.v1sb-n a.on{background:rgba(63,91,217,.18);color:var(--text-primary,#F8FAFC);box-shadow:inset 3px 0 0 #3F5BD9}
+.v1sb-n svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v1sb-n .eb{padding:6px 10px 2px;font:600 11px/1 Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--text-tertiary,#8793A5)}
+.v1sb-n .ext a{padding:6px 10px;font-size:13px}
+.v1sb-n .me{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border-decorative,#252F3F);padding-top:10px}
+.v1sb-n .me b{padding:0 10px 4px;color:var(--text-primary,#F8FAFC);font-weight:600}
+.v1sb-n .me a{padding:6px 10px;font-size:13px}
+html.v1sb .rail{display:none!important}
+/* the sidebar is an icon rail that opens on hover, so the pages keep their full width */
+html.v1sb body{padding-left:72px!important}
+.v1sb-n{width:72px;transition:width .18s ease,box-shadow .18s ease;overflow-x:hidden}
+.v1sb-n:hover,.v1sb-n:focus-within{width:232px;box-shadow:12px 0 40px rgba(0,0,0,.45)}
+.v1sb-n a,.v1sb-n .eb,.v1sb-n .me b{white-space:nowrap}
+.v1sb-n:not(:hover):not(:focus-within) nav a span,.v1sb-n:not(:hover):not(:focus-within) .ext,.v1sb-n:not(:hover):not(:focus-within) .me{opacity:0;pointer-events:none}
+.v1sb-n:not(:hover):not(:focus-within) .wm span{display:none}
+.v1sb-n nav a{padding:10px 15px}
+html.v1sb .dock{left:72px!important}
+html.v1sb .ap-bar .ap-x,html.v1sb .ap-bar .ap-bt{display:none!important}
+/* pinned open with the toggle */
+html.v1sb-open body{padding-left:232px!important}html.v1sb-open .dock{left:232px!important}html.v1sb-open .v1sb-n,html.v1sb-open .v1sb-n:hover{width:232px;box-shadow:none}html.v1sb-open .v1sb-n:not(:hover):not(:focus-within) nav a span,html.v1sb-open .v1sb-n:not(:hover):not(:focus-within) .ext,html.v1sb-open .v1sb-n:not(:hover):not(:focus-within) .me{opacity:1;pointer-events:auto}html.v1sb-open .v1sb-n:not(:hover):not(:focus-within) .wm span{display:inline}
+.v1sb-t{position:absolute;top:14px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--border-decorative,#252F3F);background:var(--surface-canvas,#101827);color:var(--text-secondary,#CBD5E1);cursor:pointer;display:grid;place-items:center;font:600 14px/1 Inter,sans-serif}.v1sb-t:hover{color:var(--text-primary,#F8FAFC);border-color:#3F5BD9}
+.v1sb-n:not(:hover):not(:focus-within) .v1sb-t{right:20px}html.v1sb-open .v1sb-n .v1sb-t{right:10px}
+@media (max-width:900px){html.v1sb body{padding-left:0!important}.v1sb-n{display:none}}
+</style><link rel="stylesheet" href="studio.css?v=5">
+</head>
+<body>
+<style>
+html{background:var(--surface-canvas)}body{margin:0;background:var(--surface-canvas);color:var(--text-primary);font:var(--type-body-md);-webkit-font-smoothing:antialiased}*{box-sizing:border-box}button{font-family:var(--font-sans)}
+.ip{max-width:1240px;margin:0 auto;padding:28px 32px 48px;display:grid;gap:20px}
+.card{background:var(--surface-raised);border:1px solid var(--border-decorative);border-radius:20px;padding:22px 24px}
+.eb{font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-tertiary)}
+.hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.hd h2{font:var(--type-title);margin:0}.hd .sp{flex:1}.hd small{color:var(--text-tertiary)}
+.fine{font:var(--type-caption);color:var(--text-tertiary);margin:10px 0 0}
+a{color:#A9B8F5;text-decoration:none}:root[data-theme="light"] a{color:var(--indigo-500)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;border:0;background:var(--action-primary);color:#fff!important;font:600 14px var(--font-sans);cursor:pointer}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:28px 30px;border-radius:24px;background:radial-gradient(90% 120% at 100% 0%,rgba(240,160,75,.16),rgba(240,160,75,0) 55%),radial-gradient(80% 120% at 0% 100%,rgba(63,91,217,.22),rgba(63,91,217,0) 60%),var(--surface-raised);border:1px solid var(--border-decorative)}
+.hero h1{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);margin:8px 0}.hero p{color:var(--text-secondary);font:var(--type-body-lg);margin:0;max-width:560px}
+.hs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:center}
+.hs div{padding:14px;border-radius:14px;background:var(--surface-glass);border:1px solid var(--border-decorative);text-align:center}.hs b{display:block;font:800 28px/1.1 var(--font-sans)}.hs small{color:var(--text-tertiary);font:var(--type-caption)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--border-decorative);background:var(--surface-raised);color:var(--text-secondary);border-radius:9999px;padding:8px 14px;font:600 13px var(--font-sans);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--action-primary);border-color:var(--action-primary);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.list{display:grid;gap:10px}
+.ic{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--border-decorative);background:var(--surface-canvas);cursor:pointer;text-align:left;color:var(--text-primary);width:100%;font:inherit}
+.ic:hover{border-color:var(--surface-hover-stroke);background:var(--surface-hover)}.ic[aria-pressed=true]{border-color:var(--action-primary);box-shadow:inset 3px 0 0 var(--action-primary);background:var(--surface-hover)}
+.ic b{display:block;font:600 15px var(--font-sans)}.ic small{color:var(--text-tertiary);font:var(--type-caption)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font:600 12px var(--font-sans);background:var(--surface-glass);color:var(--text-secondary);white-space:nowrap}
+.chip.open{background:rgba(0,201,154,.14);color:#00C99A}.chip.soon{background:rgba(240,160,75,.14);color:#F0A04B}.chip.list{background:rgba(50,130,232,.14);color:#6AA6F0}
+.ring text{font-family:var(--font-sans)}
+.rp .top{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.rp h2{font:var(--type-headline-md);margin:6px 0 2px}.rp .sec{color:var(--text-tertiary)}
+.bars{display:grid;gap:10px;margin:8px 0 18px}.bars div{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center}
+.bars span{color:var(--text-secondary)}.bars i{height:8px;border-radius:9999px;background:var(--surface-glass);overflow:hidden}.bars em{display:block;height:100%;border-radius:9999px;background:linear-gradient(90deg,#3F5BD9,#00C99A)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}.facts div{padding:10px 12px;border-radius:12px;background:var(--surface-glass)}.facts small{display:block;color:var(--text-tertiary);font:var(--type-caption)}.facts b{font:700 14px var(--font-sans)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:4px 0 20px}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:var(--border-decorative)}
+.steps div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.steps i{width:20px;height:20px;border-radius:50%;background:var(--surface-raised);border:2px solid var(--border-control)}.steps .done i{background:#00C99A;border-color:#00C99A}.steps .now i{border-color:#F0A04B;background:#F0A04B}
+.steps small{color:var(--text-tertiary);font:var(--type-caption)}.steps b{font:600 13px var(--font-sans)}
+.gw{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gw h3{font:600 14px var(--font-sans);margin:0 0 8px}.gw ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--text-secondary)}
+.gw .g h3::before{content:"▲ ";color:#00C99A}.gw .w h3::before{content:"● ";color:#F0A04B}
+table{width:100%;border-collapse:collapse}th{font:500 12px var(--font-sans);color:var(--text-tertiary);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-decorative)}
+td{padding:10px;border-bottom:1px solid var(--border-decorative);font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}.r{text-align:right}
+.gl{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}.gl i{display:inline-block;height:8px;border-radius:9999px}.gl i.u{background:#00C99A}.gl i.d{background:var(--slate-500)}
+@media (max-width:1150px){.grid,.hero{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,1fr)}}
+</style>
+<main class="ip" id="ip"></main>
+<script>
+(function(){
+var D={"ipos":[{"n":"Northwind Logistics","sec":"Logistics · Mainboard","st":"open","stt":"Open now · closes 13 Nov","size":"₹1,200 cr","band":"₹410–432","lot":"34 shares","min":"₹14,688","sub":"2.1x so far","dates":[["Opens","11 Nov"],["Closes","13 Nov"],["Allotment","16 Nov"],["Lists","18 Nov"]],"sc":7.4,"parts":[["Business",8],["Financials",7.5],["Valuation",6.5],["Promoters & governance",7.5]],"good":["Revenue grew about 24% a year for three years, with steady margins","Most of the money raised goes to new warehouses, not to selling shareholders"],"watch":["Priced above most listed logistics peers on earnings","Top five clients bring in over a third of revenue"]},{"n":"Lumen Foods","sec":"Packaged foods · Mainboard","st":"list","stt":"Closed · lists 16 Nov","size":"₹640 cr","band":"₹180–190","lot":"78 shares","min":"₹14,820","sub":"4.2x subscribed","dates":[["Opened","9 Nov"],["Closed","11 Nov"],["Allotment","13 Nov"],["Lists","16 Nov"]],"sc":5.6,"parts":[["Business",6.5],["Financials",5.5],["Valuation",4.5],["Promoters & governance",6]],"good":["Well-known regional brands with loyal buyers","Profitable for the last three years"],"watch":["Two-thirds of the issue is promoters selling shares","Rich valuation for its growth rate"]},{"n":"Orion Pharma","sec":"Pharmaceuticals · Mainboard","st":"soon","stt":"Opens 20 Nov","size":"₹900 cr","band":"Soon","lot":"–","min":"–","sub":"Not open yet","dates":[["Opens","20 Nov"],["Closes","24 Nov"],["Allotment","27 Nov"],["Lists","1 Dec"]],"sc":6.8,"parts":[["Business",7.5],["Financials",7],["Valuation",6],["Promoters & governance",6.5]],"good":["Export business with approvals in regulated markets","Cash from operations has stayed positive"],"watch":["Early score: updated once the price band is out","One product brings in a large share of sales"]},{"n":"Kestrel Energy","sec":"Renewable power · Mainboard","st":"done","stt":"Listed 12 Nov","size":"₹2,050 cr","band":"₹96–101","lot":"148 shares","min":"₹14,948","sub":"38.5x subscribed","dates":[["Opened","4 Nov"],["Closed","6 Nov"],["Allotment","9 Nov"],["Listed","12 Nov"]],"sc":7.8,"parts":[["Business",8.5],["Financials",7.5],["Valuation",7],["Promoters & governance",8]],"good":["Long power-sale contracts give steady cash flows","Strong demand from every investor group"],"watch":["Heavy borrowing to fund new projects","Earnings depend on weather and grid availability"]}],"rec":[["Kestrel Energy","12 Nov",7.8,101,121.6],["Tidewater Ports","28 Oct",7.2,240,281.5],["Saffron Retail","21 Oct",5.4,332,289.7],["Brightline Health","14 Oct",6.6,415,452.9],["Quarry Infra","6 Oct",4.9,78,61.2],["Ember Fintech","29 Sep",7.5,560,702.3]]};
+var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var G=[['all','All'],['open','Open now'],['soon','Opening soon'],['list','Listing soon'],['done','Recently listed']];
+var st={f:'all',sel:0};
+function ring(v,big){var w=big?84:52,r=big?34:21,c=2*Math.PI*r,tone=v>=7?'#00C99A':v>=6?'#F0A04B':'#7B8799';
+  return '<svg class="ring" width="'+w+'" height="'+w+'" viewBox="0 0 '+w+' '+w+'" role="img" aria-label="AlphaPad score '+v.toFixed(1)+' of 10"><circle cx="'+w/2+'" cy="'+w/2+'" r="'+r+'" fill="none" stroke="var(--border-decorative)" stroke-width="'+(big?7:5)+'"/><circle cx="'+w/2+'" cy="'+w/2+'" r="'+r+'" fill="none" stroke="'+tone+'" stroke-width="'+(big?7:5)+'" stroke-linecap="round" stroke-dasharray="'+(c*v/10).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+w/2+' '+w/2+')"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="'+(big?22:14)+'" font-weight="700" fill="var(--text-primary)">'+v.toFixed(1)+'</text></svg>'}
+function stage(x){var i={open:1,soon:0,list:2,done:4}[x.st];return x.dates.map(function(d,k){return '<div class="'+(k<i?'done':k===i?'now':'')+'"><i></i><small>'+d[0]+'</small><b>'+d[1]+'</b></div>'}).join('')}
+function report(x){return '<div class="rp"><div class="top">'+ring(x.sc,true)+'<div><span class="chip '+x.st+'">'+E(x.stt)+'</span><h2>'+E(x.n)+'</h2><span class="sec">'+E(x.sec)+' · AlphaPad score '+x.sc.toFixed(1)+' / 10</span></div></div>'+
+  '<div class="steps">'+stage(x)+'</div>'+
+  '<div class="facts"><div><small>Issue size</small><b>'+E(x.size)+'</b></div><div><small>Price band</small><b>'+E(x.band)+'</b></div><div><small>Lot</small><b>'+E(x.lot)+'</b></div><div><small>Minimum</small><b>'+E(x.min)+'</b></div><div><small>Subscription</small><b>'+E(x.sub)+'</b></div></div>'+
+  '<div class="eb">How we scored it</div><div class="bars">'+x.parts.map(function(p){return '<div><span>'+p[0]+'</span><i><em style="width:'+p[1]*10+'%"></em></i><b>'+p[1].toFixed(1)+'</b></div>'}).join('')+'</div>'+
+  '<div class="gw"><div class="g"><h3>What looks good</h3><ul>'+x.good.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ul></div><div class="w"><h3>What to watch</h3><ul>'+x.watch.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ul></div></div>'+
+  '<p class="fine">Facts: SEBI offer documents (DRHP/RHP) and NSE/BSE issue pages. Score and notes: AlphaPad research desk, set before the issue opens. Sample IPO in this prototype. Not a recommendation to apply.</p></div>'}
+function render(){var L=D.ipos.map(function(x,i){return [x,i]}).filter(function(q){return st.f==='all'||q[0].st===st.f});
+  if(!L.some(function(q){return q[1]===st.sel})&&L.length)st.sel=L[0][1];
+  var cnt=function(k){return D.ipos.filter(function(x){return x.st===k}).length};
+  var up=D.rec.filter(function(r){return r[4]>=r[3]}).length,mx=Math.max.apply(null,D.rec.map(function(r){return Math.abs(r[4]/r[3]-1)}));
+  document.getElementById('ip').innerHTML=
+  '<section class="hero"><div><span class="eb">IPOs · AlphaPad score</span><h1>Every IPO, scored before it opens.</h1><p>Our in-house rating out of 10 on business, financials, valuation and governance, with the dates and the facts from the offer document. Every scored IPO is tracked after listing, misses included.</p></div>'+
+    '<div class="hs"><div><b>'+cnt('open')+'</b><small>Open now</small></div><div><b>'+cnt('soon')+'</b><small>Opening soon</small></div><div><b>'+cnt('list')+'</b><small>Listing soon</small></div><div><b>'+up+'/'+D.rec.length+'</b><small>Listed above issue</small></div></div></section>'+
+  '<div class="tabs" role="group" aria-label="Filter">'+G.map(function(g){return '<button type="button" class="tab" data-f="'+g[0]+'" aria-pressed="'+(st.f===g[0])+'">'+g[1]+(g[0]==='all'?'':' · '+cnt(g[0]))+'</button>'}).join('')+'</div>'+
+  '<div class="grid"><section class="card"><div class="hd"><h2>'+(G.filter(function(g){return g[0]===st.f})[0][1])+'</h2><span class="sp"></span><small>tap one for the report</small></div><div class="list">'+
+    (L.length?L.map(function(q){var x=q[0];return '<button type="button" class="ic" data-i="'+q[1]+'" aria-pressed="'+(st.sel===q[1])+'">'+ring(x.sc)+'<span><b>'+E(x.n)+'</b><small>'+E(x.sec)+' · '+E(x.size)+' · '+E(x.band)+'</small></span><span class="chip '+x.st+'">'+E(x.stt)+'</span></button>'}).join(''):'<p class="fine">Nothing here right now.</p>')+
+    '</div></section><section class="card">'+(D.ipos[st.sel]?report(D.ipos[st.sel]):'')+'</section></div>'+
+  '<section class="card"><div class="hd"><h2>Listed IPO track record</h2><span class="sp"></span><small>'+up+' of '+D.rec.length+' above issue price</small></div><table><thead><tr><th>IPO</th><th>Listed</th><th class="r">Our score</th><th class="r">Issue price</th><th class="r">Latest close</th><th class="r">vs issue</th></tr></thead><tbody>'+
+    D.rec.map(function(r){var g=(r[4]/r[3]-1)*100,u=g>=0;return '<tr><td>'+E(r[0])+'</td><td>'+r[1]+'</td><td class="r">'+r[2].toFixed(1)+'</td><td class="r">₹'+r[3]+'</td><td class="r">₹'+r[4]+'</td><td class="r"><span class="gl"><i class="'+(u?'u':'d')+'" style="width:'+Math.round(Math.abs(g/100)/mx*80)+'px"></i>'+(u?'▲ +':'▼ −')+Math.abs(g).toFixed(1)+'%</span></td></tr>'}).join('')+
+    '</tbody></table><p class="fine">Every IPO we scored is listed, losses included. Issue price is the top of the band; latest close from the exchange. Past results do not promise future results.</p></section>'+
+  '<p class="fine">IPO facts come only from SEBI offer documents and the NSE and BSE issue pages. Sample IPOs in this prototype.</p>'}
+render();
+document.addEventListener('click',function(e){var b=e.target.closest('[data-f],[data-i]');if(!b)return;var y=scrollY;if(b.dataset.f)st.f=b.dataset.f;else st.sel=+b.dataset.i;render();scrollTo(0,y)});
+})();
+</script>
+
+<script>(function(){document.documentElement.classList.add("v1sb");var n=document.createElement("aside");n.className="v1sb-n";n.setAttribute("aria-label","AlphaPad");n.innerHTML='<a class="wm" href="idea-b.html" aria-label="AlphaPad home">α<span>lphaPad</span></a><button type="button" class="v1sb-t" aria-label="Pin the sidebar open" title="Open or close the sidebar">»</button><nav aria-label="Main"><a href="idea-b.html" data-k="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span>Today</span></a><a href="idea-b-dashboard.html" data-k="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></a><a href="idea-b-dashboard.html#tc" data-k="calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 6-6 4 4 6-6"/><path d="M15 7h5v5"/></svg><span>Trade calls</span></a><a href="#chain" data-k="chain" data-act="chain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg><span>Option chain</span></a><a href="#risk" data-k="risk" data-act="risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Risk Studio</span></a><a href="today-demo-2026-11-12.html#brief" data-k="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><span>Today’s brief</span></a><a href="mutual-funds.html" data-k="mf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg><span>Mutual funds</span></a><a href="ipos.html" data-k="ipos" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11zM9 20v-6h6v6"/></svg><span>IPOs</span></a><a href="today-demo-2026-11-12.html#learn" data-k="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Learn</span></a><a href="idea-b-journal.html" data-k="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><span>Journal</span></a><a href="#rewards" data-k="rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Rewards</span></a></nav><div class="ext"><div class="eb">On AlphaPad</div><a href="https://ujjwalb2.github.io/tradin-simulator/replay/" target="_blank" rel="noopener">Backtesting ↗</a><a href="https://dev.alphapad.in/baskets" target="_blank" rel="noopener">Baskets ↗</a><a href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio ↗</a><a href="https://dev.alphapad.in/lms" target="_blank" rel="noopener">LMS ↗</a></div><div class="me"><b id="v1sbName">Trader</b><a href="index.html#sources">Data sources</a><a href="#" data-v1logout>Log out</a></div>';try{var u=JSON.parse(localStorage.getItem("apv1-user"))||{};if(u.name)n.querySelector("#v1sbName").textContent=u.name}catch(e){}function mark(){var h=location.pathname.split("/").pop()+location.hash;n.querySelectorAll("nav a").forEach(function(a){var on=a.getAttribute("href")===h||(!/#/.test(a.getAttribute("href"))&&a.getAttribute("href")===location.pathname.split("/").pop()&&!location.hash);if(a.dataset.k==='ipos'&&!location.hash)on=true;a.classList.toggle("on",on)})}document.body.insertBefore(n,document.body.firstChild);mark();addEventListener("hashchange",mark);var R=document.documentElement,T=n.querySelector(".v1sb-t");function pin(o){R.classList.toggle("v1sb-open",o);T.textContent=o?"«":"»";T.setAttribute("aria-label",o?"Close the sidebar":"Pin the sidebar open");T.setAttribute("aria-pressed",String(o));try{localStorage.setItem("apv1-sb",o?"open":"rail")}catch(e){}dispatchEvent(new Event("resize"))}var sv=null;try{sv=localStorage.getItem("apv1-sb")}catch(e){}pin(sv?sv==="open":innerWidth>=1680);T.addEventListener("click",function(){pin(!R.classList.contains("v1sb-open"))});/* dashboard cards by hash: #tc trade calls, #fo F&O, #bk baskets, #jr journal, #wh filings */var MAP={tc:".hg-tc",fo:".hg-fo",bk:".hg-bk",jr:"#journal",wh:"#happening"};function go(d){var k=location.hash.slice(1),el=MAP[k]&&document.querySelector(MAP[k]);if(!el)return;setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});el.animate&&el.animate([{boxShadow:"0 0 0 3px rgba(63,91,217,.8)"},{boxShadow:"0 0 0 0 rgba(63,91,217,0)"}],{duration:1600})},d||60)}addEventListener("hashchange",function(){go()});if(location.hash)go(1800);document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||a.target)return;var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash&&MAP[u.hash.slice(1)]&&u.hash===location.hash){e.preventDefault();go()}});function apLogout(){try{['apv1-user','apv1-profile','ap-profile'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.replace('index.html')}document.addEventListener('click',function(e){if(e.target.closest('[data-v1logout]')){e.preventDefault();apLogout()}});})();</script><script src="studio.js?v=5"></script></body>
+</html>

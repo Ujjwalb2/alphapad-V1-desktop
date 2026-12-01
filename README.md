@@ -10,7 +10,8 @@ The AlphaPad UI we built earlier (the Idea B pages with a left sidebar), behind 
 
 ## In V1
 
-- Sidebar: Today, Dashboard, Trade calls, Option chain and Risk Studio (open inside the app), Today’s brief, Markets, Mutual funds, IPOs, Learn, Journal, Rewards; links to Baskets, Option Studio and LMS.
+- Sidebar (» pins it open, « shrinks it to icons that open on hover): Today, Dashboard, Trade calls, Option chain and Risk Studio (open inside the app), Today’s brief, Mutual funds, IPOs, Learn, Journal, Rewards; links to Baskets, Option Studio and LMS.
+- IPOs (`ipos.html`): filter by Open now, Opening soon, Listing soon, Recently listed; each IPO's AlphaPad score ring, dates, facts, score breakdown, what looks good and what to watch; the listed-IPO track record.
 - Mutual funds (`mutual-funds.html`): top Flexi Cap funds with 1Y/3Y/5Y returns, Plan a goal (8 goals with a monthly SIP planner), SIP calculator with a growth chart, a 25-year comparison, and Start a SIP (Springpad, AMFI ARN-256518).
 - Today: date hero, Listen, index tiles with sparklines, Coming up today, Spotlight (trade call, option chain, FII short covering, breadth, IPO), streak card.
 - Dashboard: Good morning, Trade calls, Markets, F&O levels, Today, Learning, Baskets, Journal, What’s happening, with screen presets.
