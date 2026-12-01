@@ -1776,7 +1776,7 @@ addEventListener('DOMContentLoaded',function(){
   var bar=document.createElement('div');bar.className='dbar';$('.hg-s').insertAdjacentElement('afterend',bar);
   function renderBar(){var p=presetById(S.active);
     bar.innerHTML='<div class="dbar-t"><h2>Your dashboard</h2><div class="dvw"><button type="button" class="dvw-b" aria-haspopup="menu" aria-expanded="false"><span class="dvw-k">Screen</span>'+viewName()+'<span aria-hidden="true">▾</span></button><div class="dvw-m" role="menu" hidden></div></div>'+
-      '<span class="sub">'+(p?esc(p.note):'Your own view')+(edited()?' · <em>edited</em> <button type="button" class="dlink" data-act="reset">Reset</button>':'')+'</span><span class="sp"></span>'+streak()+'<a class="dback" href="idea-b.html">← Today</a></div>'}
+      '<span class="sub">'+(p?esc(p.note):'Your own view')+(edited()?' · <em>edited</em> <button type="button" class="dlink" data-act="reset">Reset</button>':'')+'</span><span class="sp"></span>'+streak()+'</div>'}
   /* the full streak strip belongs to the landing page; here it shrinks to one pill */
   function streak(){var st=$('.stk-strip');if(!st)return '';var n=((($('.ss-n',st)||{}).textContent||'').match(/\d+/)||[''])[0];
     var g=(($('.stk-goal',st)||{}).textContent||'').replace(/Learn.*$/,'').replace(/[·\s]+$/,'').trim(),rk=(($('.lb-pill',st)||{}).textContent||'').replace(/\s+/g,' ').trim();
