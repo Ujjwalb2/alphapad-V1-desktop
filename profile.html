@@ -281,7 +281,7 @@ function streakHTML(){var S=D.streak,f=freezes(),t=qDays(),nm=MILES.filter(funct
     '<div class="wk">'+S.week.map(function(d){return '<span class="'+d[1]+'"><i title="'+({done:'Done',hol:'Market holiday',today:'Today',off:'Weekend','':'Coming up'})[d[1]]+'">'+(d[1]==='done'?'✓':'')+'</i>'+d[0]+'</span>'}).join('')+'</div>'+
     '<div class="frz"><span class="fz">'+[0,1].map(function(i){return '<i class="'+(i<f?'on':'')+'" aria-hidden="true">🧊</i>'}).join('')+'</span><span><b>'+f+' of 2 freezes ready</b><small>A missed day uses one. Earn one every 7 days. Missed and no freeze? Do both mornings within 24 hours to repair it.</small></span></div></div>'+
     '<div class="h2 sm"><h3>Milestones · '+QTR.name+'</h3><span class="sp"></span><small>'+t+' of ~'+QTR.days+' mornings</small></div><ol class="ladder card">'+MILES.map(function(m){var g=t>=m[0],cur=m===nm;return '<li class="'+(g?'got':'')+(cur?' cur':'')+'"><i aria-hidden="true">'+(g?'✓':m[0])+'</i><span><b>'+m[0]+' mornings · '+m[1]+'</b><small>'+m[2]+'</small>'+(cur?'<span class="lbar"><em style="width:'+(t/m[0]*100).toFixed(0)+'%"></em></span><small class="muted">'+(m[0]-t)+' to go</small>':'')+'</span></li>'}).join('')+'</ol>'+
-    '<p class="cap">Milestones count every morning you finish this quarter, so a broken streak never takes them away. They restart on '+QTR.restarts+'; free days you earned stay.</p></section>'}
+    '<p class="cap">Milestones count every morning you finish this quarter, so a broken streak never takes them away. They restart on '+QTR.restarts+'; badges and free days you earned stay.</p></section>'}
 
 function seasonHTML(){var v=seasonScore(),ti=tierOf(v),nx=ti>0?TIERS[ti-1]:null,live=seasonLive(),gold=BOARD.filter(function(x){return x[1]>=300});
   if(v>=300)gold=gold.concat([['You',v]]).sort(function(a,b){return b[1]-a[1]});
@@ -496,7 +496,7 @@ function boardSheet(){var all=lbAll();
 function mfootHTML(){var v=seasonScore();return '<a class="mfoot" href="#rewards"><span>⭐ <b>'+v+'</b> pts</span><span>#'+myRank()+' · '+TIERS[tierOf(v)][1]+'</span><span>🎁 <b>'+freeDays()+'</b> free days</span><span class="go" aria-hidden="true">›</span></a>'}
 
 
-function bodyHTML(){var h=streakHTML(),i=h.indexOf('<div class="h2 sm">'),m=h.slice(i).replace('<div class="h2 sm"><h3>','<div class="h2"><h2>').replace('</h3>','</h2>');
+function bodyHTML(){var h=streakHTML().replace('badges and free days you earned stay','free days you earned stay'),i=h.indexOf('<div class="h2 sm">'),m=h.slice(i).replace('<div class="h2 sm"><h3>','<div class="h2"><h2>').replace('</h3>','</h2>');
   return '<div class="rwd-top">'+h.slice(0,i)+'</section></div>'+
     '<div class="rwd-cols"><div><section class="sec" id="milestones">'+m+'</div><div>'+freeHTML()+'</div></div>'}
 function paintPills(){var d=dayDone(),p=d?100:Math.min(100,learned().length/3*100),t='<span aria-hidden="true">\uD83D\uDD25</span><b>'+streakNow()+'</b>';[].forEach.call(document.querySelectorAll('.rwd-pill'),function(b){b.innerHTML=t;b.classList.toggle('all',d);b.setAttribute('aria-label',streakNow()+' day streak. Open streak and rewards')})}
