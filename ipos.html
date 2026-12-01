@@ -160,6 +160,7 @@ function render(){var L=D.ipos.map(function(x,i){return [x,i]}).filter(function(
     D.rec.map(function(r){var g=(r[4]/r[3]-1)*100,u=g>=0;return '<tr><td>'+E(r[0])+'</td><td>'+r[1]+'</td><td class="r">'+r[2].toFixed(1)+'</td><td class="r">₹'+r[3]+'</td><td class="r">₹'+r[4]+'</td><td class="r"><span class="gl"><i class="'+(u?'u':'d')+'" style="width:'+Math.round(Math.abs(g/100)/mx*80)+'px"></i>'+(u?'▲ +':'▼ −')+Math.abs(g).toFixed(1)+'%</span></td></tr>'}).join('')+
     '</tbody></table><p class="fine">Every IPO we scored is listed, losses included. Issue price is the top of the band; latest close from the exchange. Past results do not promise future results.</p></section>'+
   '<p class="fine">IPO facts come only from SEBI offer documents and the NSE and BSE issue pages. Sample IPOs in this prototype.</p>'}
+(function(){var n=decodeURIComponent(location.hash.slice(1));if(!n)return;D.ipos.forEach(function(x,i){if(x.n===n)st.sel=i})})();
 render();
 document.addEventListener('click',function(e){var b=e.target.closest('[data-f],[data-i]');if(!b)return;var y=scrollY;if(b.dataset.f)st.f=b.dataset.f;else st.sel=+b.dataset.i;render();scrollTo(0,y)});
 })();
