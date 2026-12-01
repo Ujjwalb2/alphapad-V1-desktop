@@ -36,5 +36,5 @@ var SHELL = (function () {
   function todayLayout(p) {
     return '<div class="tgrid"><div class="ta">' + p.brief + p.tiles + p.stories + p.hits + '</div><div class="tb">' + p.morning + p.calls + p.learn + p.invest + p.day + '</div></div>';
   }
-  return { mount: mount, tabs: tabs, todayLayout: todayLayout, refreshRail: refreshRail };
+  return { app: 'idea-b.html', mount: mount, tabs: tabs, todayLayout: todayLayout, refreshRail: refreshRail };
 })();

@@ -1,31 +1,23 @@
-# AlphaPad V1 · desktop
+# AlphaPad V1 · Desktop
 
-The V1 desktop web app for AlphaPad: a public landing page, sign-up, a 3-question setup and the daily app (Today, Markets, Ideas, Journal, You). Plain HTML, CSS and JavaScript, no build step. The mobile version lives in its own repo, alphapad-v1-mobile.
+The AlphaPad UI we built earlier (the Idea B pages with a left sidebar), behind the V1 landing, sign-up and setup.
 
-Open `index.html` through any static server, for example `python3 -m http.server`.
+## Flow
 
-## User flow
+1. `index.html`: landing (with the market ticker), sign up or log in with a mobile number and a 6-digit code (any 6 digits in this prototype), then 3 setup questions asked once.
+2. After setup you land in the app: `idea-b.html` (Today), with the Dashboard, Journal and the full brief one click away in the sidebar. Logging back in with the same number skips setup. Log out is in the sidebar.
+3. Every app page sends you back to `index.html` if you are not signed in.
 
-1. **Landing** (`#`): what AlphaPad does, the V1 features, where the data comes from. Buttons: Sign up, Log in, Sources.
-2. **Sign up / Log in** (`#signup`, `#login`): mobile number, then a 6-digit code (`#otp`). In this prototype any 6 digits work.
-3. **Setup** (`#setup`): 3 questions, asked only the first time: experience, what you trade, and up to 3 morning goals. A returning number skips it.
-4. **Today** (`#today`): the brief, Listen, Your morning checklist and streak, market tiles, top stories, quick hits, Learn, today's calls, Invest, today's timeline and key dates.
-5. **Markets**: Indices, F&O levels, Filings, Invest (mutual funds with a SIP calculator; IPOs with the AlphaPad score, report and track record).
-6. **Ideas**: Calls (AlphaPad research desk) with the track record, Learn (3 ideas a day), Baskets & tools (open on dev.alphapad.in).
-7. **Journal**: connect a broker read-only, review each trade (setup, mood, 5 plan rules), Overview and Insights.
-8. **You**: profile, badges, streak and rewards (free days, season, leaderboard, Monday shoutout), share cards, account links, sources, theme, log out.
+## In V1
 
-Finishing every checklist step keeps the streak. Points come from habits only, never from profit.
+- Sidebar: Today, Dashboard, Trade calls, Option chain and Risk Studio (open inside the app), Today’s brief, Markets, IPOs, Learn, Journal, Rewards; links to Mutual funds, Baskets, Option Studio and LMS.
+- Today: date hero, Listen, index tiles with sparklines, Coming up today, Spotlight (trade call, option chain, FII short covering, breadth, IPO), streak card.
+- Dashboard: Good morning, Trade calls, Markets, F&O levels, Today, Learning, Baskets, Journal, What’s happening, with screen presets.
+- Brief player on every page; rewards panel; share cards.
 
-Not in V1 (planned for V1.1 with the Screener): Screener, Movers and market scan, Stock of the day, streak freezes.
+Not in V1 (launch with the Screener in V1.1): Stock of the day, Movers, the market scan, Screener, streak freezes, the Pro lock.
 
-## On every screen
-
-- **Market ticker**: a scrolling strip of Nifty 50, Sensex, Nifty Bank, Midcap, Smallcap, India VIX, more NSE indices and MCX gold and silver, with the market status from the India clock. Tap it to open Markets.
-- **Today's brief player**: play, pause or skip chapters of the brief from any page; tap it to open Listen.
-- **Sidebar**: Today, Markets, Mutual funds, IPOs, Ideas, Journal, Rewards and You, plus links to Trade Calls, Baskets, Option Studio, Risk Studio and LMS on dev.alphapad.in.
-
-Today also has the date hero with a "Coming up today" line and a now marker, index tiles with 21-session sparklines, a quick row (Baskets, Trade calls, Nifty expiry, Journal) and the week's streak dots with your leaderboard rank. Markets adds sparklines for every index, an MCX commodities table and the Nifty open-interest chart. Ideas has a Baskets tab. Mutual funds has Plan a goal. The Journal overview has an equity curve and a month calendar.
+The brief, its audio (re-recorded, 4:12) and all market facts use only NSE, BSE, MCX, SEBI, RBI, MoSPI and AMFI. Data is the Wednesday 11 Nov 2026 snapshot; IPOs are samples.
 
 ## Sources
 
