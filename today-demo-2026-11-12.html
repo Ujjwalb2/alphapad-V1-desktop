@@ -1220,14 +1220,13 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .er-streak .linkbtn,.edr .linkbtn{align-self:flex-start;font-size:13px}
 .er-foot{margin-top:2px}
 .er-card[hidden]{display:none}
+.edr .er-sch{flex:0 1 auto;min-height:0}
+.edr .er-sch .sc-list{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.edr .er-sch .sc-list::-webkit-scrollbar{display:none}
+.edr .er-sch.er-more .sc-list{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
 .er-hl{font-size:13px!important;white-space:nowrap}
 .edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
 .edr .sc-b b{font-size:13.5px;line-height:1.3}
-.nw-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.nw-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline;font:var(--type-caption);color:var(--text-secondary)}
-.nw-list .nw-d{font:600 12px/1.3 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
-.nw-list .nw-t{font:500 13px/1.3 var(--font-sans);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nw-list .nw-t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--ev,var(--slate-500))}
 .sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
 .sk-n{font:var(--type-caption);color:var(--text-secondary);white-space:nowrap}.sk-n b{font:600 15px/1 var(--font-sans);color:var(--text-primary);font-variant-numeric:tabular-nums}
 .sk-p{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
@@ -1374,18 +1373,14 @@ body.dock-rail .edr{bottom:24px}
 </nav>
 
 <aside class="edrail edr" aria-label="Today's schedule">
-  <div class="er-card">
+  <div class="er-card er-sch">
     <div class="er-h"><span class="eyebrow" title="Times in IST">Today's schedule</span><button type="button" class="linkbtn er-hl" data-go="today">Week →</button></div>
     <ol class="js-sched sc-list sc-v"></ol>
   </div>
-  <div class="er-card er-opt sk-card">
+  <div class="er-card sk-card">
     <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
     <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
     <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
-  </div>
-  <div class="er-card er-opt nw-card">
-    <div class="er-h"><span class="eyebrow">Next week</span><button type="button" class="linkbtn er-hl nw-cal">Calendar →</button></div>
-    <ul class="nw-list"></ul>
   </div>
 </aside>
 
@@ -2497,8 +2492,10 @@ placeDock();addEventListener('resize',placeDock);
 /* the panel starts just below the tab bar's line, and follows it while the tabs scroll up to their sticky spot */
 var tabsBar=document.querySelector('nav.stabs'),rq=0;
 function railTop(){rq=0;if(!edr||!tabsBar||getComputedStyle(edr).display==='none')return;edr.style.top=Math.round(tabsBar.getBoundingClientRect().bottom+16)+'px';railFit()}
-/* extra rail cards show only when they fit, last one first to go */
-function railFit(){var o=[].slice.call(edr.querySelectorAll('.er-opt'));o.forEach(function(c){c.hidden=false});for(var i=o.length-1;i>=0&&edr.scrollHeight>edr.clientHeight+1;i--)o[i].hidden=true}
+/* player, schedule and streak always show; on short screens the schedule scrolls inside its card */
+var lastNext=null;
+function railFit(){var s=edr.querySelector('.er-sch .sc-list');if(!s)return;var more=s.scrollHeight>s.clientHeight+1;s.parentNode.classList.toggle('er-more',more);
+  var n=s.querySelector('li.next'),k=n?n.textContent:'';if(k!==lastNext||!more){lastNext=more?k:null;s.scrollTop=more&&n?n.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop:0}}
 addEventListener('scroll',function(){if(!rq)rq=requestAnimationFrame(railTop)},{passive:true});addEventListener('resize',railTop);railTop();
 /* Full day: the schedule sits in the right rail on wide screens, and at the top of Today otherwise */
 document.addEventListener('click',function(e){if(!e.target.closest('.fp-sched'))return;var r=document.querySelector('.edr');if(r&&getComputedStyle(r).display!=='none'){r.classList.remove('er-pulse');void r.offsetWidth;r.classList.add('er-pulse');setTimeout(function(){r.classList.remove('er-pulse')},1600)}else show('today')});
@@ -2595,17 +2592,7 @@ addEventListener('storage',paint);document.addEventListener('visibilitychange',p
 function watch(){var pl=document.querySelector('.rwd-pill');if(pl&&window.MutationObserver)new MutationObserver(paint).observe(pl,{childList:true,subtree:true});paint()}
 if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)});
 })();</script>
-<script>/* Right panel: next week, from the same EVENTS the calendar uses */
-(function(){
-var ul=document.querySelector('.nw-list');if(!ul||typeof EVENTS==='undefined'||typeof weekStart!=='function')return;
-var mon=weekStart(TODAY);mon.setDate(mon.getDate()+7);var end=new Date(mon);end.setDate(mon.getDate()+5);
-var RANK={ipo:0,fno:1,eco:2,earn:3,hol:4},DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],byDay={};
-EVENTS.filter(function(e){return e.d>=mon&&e.d<end}).forEach(function(e){var k=e.d.getDate();if(!byDay[k]||RANK[e.t]<RANK[byDay[k].t])byDay[k]=e});
-var rows=Object.keys(byDay).map(function(k){return byDay[k]}).sort(function(a,b){return a.d-b.d});
-ul.innerHTML=rows.map(function(e){return '<li class="'+((typeof TYPES!=='undefined'&&TYPES[e.t])?TYPES[e.t].c:'t-'+e.t)+'"><span class="nw-d">'+DOW[e.d.getDay()]+' '+e.d.getDate()+'</span><span class="nw-t" title="'+e.title.replace(/"/g,'&quot;')+'">'+e.title+'</span></li>'}).join('');
-if(!rows.length)ul.closest('.er-card').remove();dispatchEvent(new Event('resize'));
-var b=document.querySelector('.nw-cal'),dc=document.getElementById('dayCal');if(b)b.addEventListener('click',function(){if(dc)dc.click()});
-})();</script>
+
 <script>/* Quick hits data (top 6 in the card) and the shared full view for Quick hits and deals */
 (function(){
 var U={nse:'https://www.nseindia.com/companies-listing/corporate-filings-announcements',bse:'https://www.bseindia.com/corporates/ann.html',
