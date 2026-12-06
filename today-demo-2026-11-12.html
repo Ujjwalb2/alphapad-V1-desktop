@@ -1190,18 +1190,11 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .er-hl{font-size:13px!important;white-space:nowrap}
 .edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
 .edr .sc-b b{font-size:13.5px;line-height:1.3}
-.lvh{position:relative;padding-top:20px;margin:2px 4px 0}
-.lvh-cl{position:absolute;top:0;transform:translateX(-50%);font:var(--type-caption);color:var(--amber);white-space:nowrap}.lvh-cl b{font:600 13px/1 var(--font-sans);font-variant-numeric:tabular-nums}
-.lvh-tr{position:relative;height:6px;border-radius:99px;background:var(--border-decorative)}
-.lvh-tr i{position:absolute;top:50%;transform:translate(-50%,-50%)}
-.lvh-band{transform:translateY(-50%)!important;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(0,201,154,.45),rgba(123,135,153,.45))}
-.lvh-mk{width:3px;height:14px;border-radius:2px}.lvh-mk.s{background:var(--teal)}.lvh-mk.r{background:var(--slate-500)}.lvh-mk.m{width:0;border-left:2px dashed var(--text-secondary);border-radius:0}
-.lvh-dot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px var(--surface-raised,#171B26)}
-.lvh-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.lvh-k span{display:grid;gap:3px;font:var(--type-caption);color:var(--text-tertiary)}.lvh-k .m{text-align:center}.lvh-k .r{text-align:right}
-.lvh-k i{display:none}
-.lvh-k b{font:600 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
-.lvh-k .s b{color:var(--teal)}.lvh-k .m b{color:var(--text-secondary)}
+.nw-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.nw-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline;font:var(--type-caption);color:var(--text-secondary)}
+.nw-list .nw-d{font:600 12px/1.3 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.nw-list .nw-t{font:500 13px/1.3 var(--font-sans);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-list .nw-t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--ev,var(--slate-500))}
 .sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
 .sk-n{font:var(--type-caption);color:var(--text-secondary);white-space:nowrap}.sk-n b{font:600 15px/1 var(--font-sans);color:var(--text-primary);font-variant-numeric:tabular-nums}
 .sk-p{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
@@ -1213,8 +1206,8 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .sk-card.done .sk-go{background:none;border:1px solid var(--border-control);color:var(--text-secondary)}
 .tm-t{font:600 16px/1.3 var(--font-sans);color:var(--text-primary)}
 .tm-d{margin:0;font:var(--type-caption);line-height:1.5;color:var(--text-secondary)}
-@media (min-width:1600px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
-@media (min-width:1720px){html.v1sb.v1sb-open body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
+@media (min-width:1340px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
+@media (min-width:1440px){html.v1sb.v1sb-open body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb.v1sb-open body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb.v1sb-open body.brief .edrail{display:flex}html.v1sb.v1sb-open body.brief .td-sched{display:none}}
 /* India VIX card, indices table, Full day highlight */
 .closebar .cb-vix::before{background:#F5B544}
 .closebar .cb-vix{background:linear-gradient(135deg,rgba(245,181,68,.07),transparent 60%),var(--surface-raised,#171B26)}
@@ -1352,18 +1345,14 @@ body.dock-rail .edr{bottom:24px}
     <div class="er-h"><span class="eyebrow" title="Times in IST">Today's schedule</span><button type="button" class="linkbtn er-hl" data-go="today">Week →</button></div>
     <ol class="js-sched sc-list sc-v"></ol>
   </div>
-  <div class="er-card er-opt lv-card">
-    <div class="er-h"><span class="eyebrow" title="From options open interest, expiry Tue 17 Nov">Nifty levels</span><button type="button" class="linkbtn er-hl" data-go="markets">Options →</button></div>
-    <div class="lvh" role="img" aria-label="Nifty levels from options open interest: support 25,000, max pain 25,100, Wednesday close 25,255, resistance 25,500">
-      <div class="lvh-cl" style="left:50.8%">Close <b>25,255</b></div>
-      <div class="lvh-tr"><i class="lvh-band" style="left:8.3%;right:8.3%"></i><i class="lvh-mk s" style="left:8.3%"></i><i class="lvh-mk m" style="left:25.0%"></i><i class="lvh-mk r" style="left:91.7%"></i><i class="lvh-dot" style="left:50.8%"></i></div>
-    </div>
-    <div class="lvh-k"><span class="s"><i></i>Support<b>25,000</b></span><span class="m"><i></i>Max pain<b>25,100</b></span><span class="r"><i></i>Resistance<b>25,500</b></span></div>
-  </div>
   <div class="er-card er-opt sk-card">
     <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
     <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
     <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
+  </div>
+  <div class="er-card er-opt nw-card">
+    <div class="er-h"><span class="eyebrow">Next week</span><button type="button" class="linkbtn er-hl nw-cal">Calendar →</button></div>
+    <ul class="nw-list"></ul>
   </div>
 </aside>
 
@@ -2577,6 +2566,17 @@ var lp=document.getElementById('p-learn');if(lp)lp.addEventListener('click',func
 addEventListener('storage',paint);document.addEventListener('visibilitychange',paint);
 function watch(){var pl=document.querySelector('.rwd-pill');if(pl&&window.MutationObserver)new MutationObserver(paint).observe(pl,{childList:true,subtree:true});paint()}
 if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)});
+})();</script>
+<script>/* Right panel: next week, from the same EVENTS the calendar uses */
+(function(){
+var ul=document.querySelector('.nw-list');if(!ul||typeof EVENTS==='undefined'||typeof weekStart!=='function')return;
+var mon=weekStart(TODAY);mon.setDate(mon.getDate()+7);var end=new Date(mon);end.setDate(mon.getDate()+5);
+var RANK={ipo:0,fno:1,eco:2,earn:3,hol:4},DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],byDay={};
+EVENTS.filter(function(e){return e.d>=mon&&e.d<end}).forEach(function(e){var k=e.d.getDate();if(!byDay[k]||RANK[e.t]<RANK[byDay[k].t])byDay[k]=e});
+var rows=Object.keys(byDay).map(function(k){return byDay[k]}).sort(function(a,b){return a.d-b.d});
+ul.innerHTML=rows.map(function(e){return '<li class="'+((typeof TYPES!=='undefined'&&TYPES[e.t])?TYPES[e.t].c:'t-'+e.t)+'"><span class="nw-d">'+DOW[e.d.getDay()]+' '+e.d.getDate()+'</span><span class="nw-t" title="'+e.title.replace(/"/g,'&quot;')+'">'+e.title+'</span></li>'}).join('');
+if(!rows.length)ul.closest('.er-card').remove();dispatchEvent(new Event('resize'));
+var b=document.querySelector('.nw-cal'),dc=document.getElementById('dayCal');if(b)b.addEventListener('click',function(){if(dc)dc.click()});
 })();</script>
 </body>
 </html>
