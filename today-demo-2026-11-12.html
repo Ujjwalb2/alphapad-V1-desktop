@@ -1202,7 +1202,15 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .lvh-k i{display:none}
 .lvh-k b{font:600 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
 .lvh-k .s b{color:var(--teal)}.lvh-k .m b{color:var(--text-secondary)}
-.tm-card{gap:4px;padding:12px 16px}.tm-card .er-h{margin-bottom:4px}
+.sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
+.sk-n{font:var(--type-caption);color:var(--text-secondary);white-space:nowrap}.sk-n b{font:600 15px/1 var(--font-sans);color:var(--text-primary);font-variant-numeric:tabular-nums}
+.sk-p{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.sk-l{font:var(--type-caption);color:var(--text-secondary)}
+.sk-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.sk-bar i{height:6px;border-radius:99px;background:var(--border-decorative)}.sk-bar i.on{background:var(--teal)}
+.sk-go{height:30px;border:0;border-radius:var(--radius-8);background:var(--action-primary);color:var(--white);font:600 13px/1 var(--font-sans);cursor:pointer}
+.sk-go:hover{background:var(--action-hover,#3452C9)}
+.sk-card.done .sk-l{color:var(--teal);font-weight:600}
+.sk-card.done .sk-go{background:none;border:1px solid var(--border-control);color:var(--text-secondary)}
 .tm-t{font:600 16px/1.3 var(--font-sans);color:var(--text-primary)}
 .tm-d{margin:0;font:var(--type-caption);line-height:1.5;color:var(--text-secondary)}
 @media (min-width:1600px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
@@ -1352,10 +1360,10 @@ body.dock-rail .edr{bottom:24px}
     </div>
     <div class="lvh-k"><span class="s"><i></i>Support<b>25,000</b></span><span class="m"><i></i>Max pain<b>25,100</b></span><span class="r"><i></i>Resistance<b>25,500</b></span></div>
   </div>
-  <div class="er-card er-opt tm-card">
-    <div class="er-h"><span class="eyebrow">Term of the day</span><button type="button" class="linkbtn er-hl" data-go="learn">Learn →</button></div>
-    <b class="tm-t">Short covering</b>
-    <p class="tm-d">Traders who bet on a fall buy back, and that buying lifts the price.</p>
+  <div class="er-card er-opt sk-card">
+    <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
+    <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
+    <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
   </div>
 </aside>
 
@@ -2531,19 +2539,44 @@ draw();
 <script>/* Filter chips for Quick hits and Bulk & block deals */
 (function(){
 function setup(row,list,sel,match){
-  var btns=[].slice.call(row.querySelectorAll('button'));
+  /* multi-select: tap several to combine them, tap again to drop one; All clears the rest */
+  var btns=[].slice.call(row.querySelectorAll('button')),on=[];
   function items(){return [].slice.call(list.querySelectorAll(sel))}
-  function apply(){var f=row.dataset.f||'all';items().forEach(function(it){it.classList.toggle('flt-off',!match(it,f))})}
+  function ok(it){return !on.length||on.some(function(f){return match(it,f)})}
+  function apply(){items().forEach(function(it){it.classList.toggle('flt-off',!ok(it))})}
+  function sync(){btns.forEach(function(b){var f=b.dataset.f;b.setAttribute('aria-pressed',f==='all'?!on.length:on.indexOf(f)>=0)})}
   function counts(){var all=items();row.hidden=!all.length;
-    btns.forEach(function(b){var n=all.filter(function(it){return match(it,b.dataset.f)}).length;b.querySelector('small').textContent=n;b.title=n+(n===1?' item':' items');b.disabled=!n&&b.dataset.f!=='all';
-      if(b.disabled&&row.dataset.f===b.dataset.f)pick(btns[0])});apply()}
-  function pick(b){row.dataset.f=b.dataset.f;btns.forEach(function(o){o.setAttribute('aria-pressed',o===b)});apply()}
-  row.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled){pick(b);if(e.detail)b.blur()}});
+    btns.forEach(function(b){var f=b.dataset.f,n=all.filter(function(it){return match(it,f)}).length;b.querySelector('small').textContent=n;b.title=n+(n===1?' item':' items');b.disabled=!n&&f!=='all';
+      if(b.disabled&&on.indexOf(f)>=0)on.splice(on.indexOf(f),1)});sync();apply()}
+  row.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var f=b.dataset.f;
+    if(f==='all')on=[];else{var k=on.indexOf(f);if(k>=0)on.splice(k,1);else on.push(f);
+      var live=btns.filter(function(o){return o.dataset.f!=='all'&&!o.disabled}).length;if(on.length>=live)on=[]}
+    sync();apply();if(e.detail)b.blur()});
   new MutationObserver(counts).observe(list,{childList:true});counts()}
 var q=document.querySelector('.flt[data-for="qhits"]'),ql=document.querySelector('.quick .qhits');
 if(q&&ql)setup(q,ql,'.qh',function(it,f){return f==='all'||it.dataset.g===f});
 var d=document.querySelector('.flt[data-for="deals"]'),dl=document.getElementById('dealList');
 if(d&&dl)setup(d,dl,'.deal',function(it,f){return f==='all'||it.classList.contains('d-'+f)});
+})();</script>
+<script>/* Right panel: today's streak, from the 3 Learn ideas saved on this device */
+(function(){
+var card=document.querySelector('.sk-card');if(!card)return;
+var KEY='sp-learn-2026-11-12',DONE='ap-day-done-2026-11-12',BASE=6;
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function paint(){
+  var n=Math.min(3,(get(KEY,[])||[]).length),done=n>=3||!!get(DONE,0);if(done)n=3;
+  var pl=document.querySelector('.rwd-pill'),pb=pl&&pl.querySelector('b'),base=pb&&+pb.textContent?+pb.textContent-(pl.classList.contains('all')?1:0):BASE,s=base+(done?1:0);
+  card.classList.toggle('done',done);
+  card.querySelector('.sk-n b').textContent=s;
+  card.querySelector('.sk-l').textContent=done?'Kept ✓':n+' of 3 ideas';
+  [].forEach.call(card.querySelectorAll('.sk-bar i'),function(b,i){b.classList.toggle('on',i<n)});
+  card.querySelector('.sk-go').textContent=done?'Review today\'s ideas →':'Finish '+(n?'the last '+(3-n):'today\'s 3')+' · make it '+(s+1)+' days →';
+}
+paint();
+var lp=document.getElementById('p-learn');if(lp)lp.addEventListener('click',function(){setTimeout(paint,60)});
+addEventListener('storage',paint);document.addEventListener('visibilitychange',paint);
+function watch(){var pl=document.querySelector('.rwd-pill');if(pl&&window.MutationObserver)new MutationObserver(paint).observe(pl,{childList:true,subtree:true});paint()}
+if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)});
 })();</script>
 </body>
 </html>
