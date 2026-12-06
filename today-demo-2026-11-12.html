@@ -1058,18 +1058,6 @@ a.qh{color:inherit;text-decoration:none}a.qh:hover .qh-h{color:#9FB0FF}
 .fv-sd.s-buy i{background:var(--teal)}.fv-sd.s-sell i{background:var(--slate-500)}.fv-sd.s-swap i{background:var(--blue)}
 .fv-sd small{font:500 11px/1 var(--font-sans);color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.5px}
 .fv-sort{background:none;border:0;padding:0;font:inherit;color:var(--text-secondary);letter-spacing:inherit;text-transform:inherit;cursor:pointer}
-.fv-st{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:6px;padding:18px 10px;border-bottom:1px solid var(--border-decorative)}
-.fv-st:first-child{padding-top:8px}.fv-st:last-child{border-bottom:0}
-.fv-st-t{display:flex;gap:8px;align-items:center;min-width:0;font:var(--type-caption);color:var(--text-tertiary)}
-.fv-st-t .qh-k i{background:var(--teal)}.fv-st-t .qh-k.info i{background:#4C8DFF}
-.fv-st h3{grid-column:1;margin:0;font:600 17px/1.35 var(--font-sans);color:var(--text-primary)}
-.fv-st-n{grid-column:2;grid-row:1/3;align-self:center;font:600 18px/1 var(--font-sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-primary)}
-.fv-st-n.pos{color:var(--teal)}
-.fv-st-g{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
-.fv-st-g small{display:block;margin-bottom:5px;font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary)}
-.fv-st-g p{margin:0;font:400 13px/1.55 var(--font-sans);color:var(--text-secondary)}
-.fv-st-go{grid-column:1/-1;justify-self:start;margin-top:6px}
-@media (max-width:860px){.fv-st-g{grid-template-columns:1fr;gap:10px}}
 @media (max-width:720px){.fv-tbl .hide-s{display:none}}
 .q-info .qh-k i{background:#4C8DFF}.q-neg .qh-k i{background:var(--slate-500)}.q-rbi .qh-k i{background:var(--indigo-500,#3F5BD9)}.q-warn .qh-k i{background:#F5A524}.q-pos .qh-k i{background:var(--teal)}
 
@@ -1412,7 +1400,7 @@ body.dock-rail .edr{bottom:24px}
     <div class="card cb-ix cb-vix"><div class="cb-top"><span class="cb-nm">India VIX</span><span class="cb-src">NSE · Wed close</span></div><div class="cb-row"><b class="num">17.56</b></div><div class="cb-sub"><span class="cb-pill">▲ +0.77%</span><span class="cb-pts">+0.14 pts</span></div></div>
   </div>
   <div class="grid g2 fp-g">
-    <div class="card fp-card"><div class="head"><h2 class="h3">Top stories</h2><button class="linkbtn" data-go="news">Read in News →</button></div><ol class="fp-list" id="fpTop"></ol><div class="fv-more"><button type="button" class="linkbtn" id="fpAll">See all stories →</button></div></div>
+    <div class="card fp-card"><div class="head"><h2 class="h3">Top stories</h2><button class="linkbtn" data-go="news">Read in News →</button></div><ol class="fp-list" id="fpTop"></ol></div>
     <div class="card daycard">
       <div class="head"><h2 class="h3" id="dayTitle">Today</h2><button class="linkbtn" id="dayCal">Open in calendar →</button></div>
       <div class="weekstrip" id="weekStrip"></div>
@@ -2498,7 +2486,7 @@ function sched(){var n=ist(),nx=-1;for(var i=0;i<SCHED.length;i++)if(SCHED[i].m>
   document.querySelectorAll('.js-sched').forEach(function(o){o.innerHTML=h})}
 sched();setInterval(sched,60000);
 var fp=document.getElementById('fpTop');
-if(fp){fp.innerHTML=STORIES.slice(0,5).map(function(s,i){return '<li><button type="button" class="fp-tile" data-story="'+i+'" aria-label="Story '+(i+1)+': '+s.h+', '+s.n+'"><span class="fp-k '+s.chip+'"><i></i>'+s.tag+'</span><span class="fp-h">'+s.h+'</span><span class="fp-f '+s.chip+'">'+s.n+'</span></button></li>'}).join('');
+if(fp){fp.innerHTML=STORIES.map(function(s,i){return '<li><button type="button" class="fp-tile" data-story="'+i+'" aria-label="Story '+(i+1)+': '+s.h+', '+s.n+'"><span class="fp-k '+s.chip+'"><i></i>'+s.tag+'</span><span class="fp-h">'+s.h+'</span><span class="fp-f '+s.chip+'">'+s.n+'</span></button></li>'}).join('');
   fp.addEventListener('click',function(e){var b=e.target.closest('[data-story]');if(!b)return;go(+b.dataset.story);show('news')})}
 var ag=document.getElementById('fpAgenda');
 if(ag)ag.innerHTML=SCHED.filter(function(e){return e.k}).map(function(e){return '<li><button type="button" class="fp-row fp-sched"><span class="fp-time">'+e.t+'</span><span class="fp-b"><span class="fp-k">'+e.s+'</span><b>'+e.h+'</b></span></button></li>'}).join('');
@@ -2662,7 +2650,6 @@ function open(c,sel){if(!m)build();cfg=c;on=(sel||[]).slice();last=document.acti
   fl.innerHTML='<button type="button" data-f="all">All</button>'+c.filters.map(function(f){var n=c.items.filter(function(it){return c.match(it,f[0])}).length;return '<button type="button" data-f="'+f[0]+'"'+(n?'':' disabled')+' title="'+n+(n===1?' item':' items')+'">'+f[1]+'</button>'}).join('');
   var box=m.querySelector('.fv-box');box.style.height='';on=[];draw();m.hidden=false;box.style.height=box.offsetHeight+'px';on=(sel||[]).slice();draw();document.body.style.overflow='hidden';q.focus()}
 function close(){m.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
-window.FV={open:open,close:close};
 
 /* Quick hits */
 var qa=document.getElementById('qhAll');
@@ -2687,26 +2674,6 @@ if(da)da.addEventListener('click',function(){var x=(typeof DEALS!=='undefined'&&
       s.map(function(d){return '<tr class="d-'+d.side+'"><td><span class="fv-sd s-'+d.side+'"><i></i>'+SD[d.side]+' <small>'+(d.k==='block'?'block':'bulk')+'</small></span></td><td><b>'+d.co+'</b></td><td class="hide-s">'+d.who+'</td><td class="r hide-s">'+d.q+'</td><td class="r hide-s">'+d.p+'</td><td class="r"><b>'+d.v+'</b></td></tr>'}).join('')+'</tbody></table>'},
     foot:'This demo has '+x.rows.length+' sample deals; live, every deal from NSE’s bulk and block deal files is listed (published after 5 pm). Same-day means one firm bought and sold the same day: trading, not a stake change. <a href="'+U.deals+'" target="_blank" rel="noopener">NSE bulk and block deals ↗</a>'};
   open(c,r&&r.sel)});
-
-/* Top stories: every story in full, to skim them all at once; each opens in News to listen */
-var TOPIC={Flows:'inst',Futures:'inst',Indices:'idx',Breadth:'idx',Commodities:'cmd',Currency:'rate',Bonds:'rate',RBI:'rate',Results:'co',Companies:'co'},
-  TN=[['inst','Institutions'],['idx','Indices'],['cmd','Commodities'],['rate','Rupee &amp; rates'],['co','Companies']];
-function secs(d){var p=String(d||'0:0').split(':');return (+p[0])*60+(+p[1]||0)}
-var fa=document.getElementById('fpAll');
-if(fa&&typeof STORIES!=='undefined'){
-  fa.textContent='See all '+STORIES.length+' stories →';
-  fa.addEventListener('click',function(){
-    var mins=Math.max(1,Math.round(STORIES.reduce(function(a,s){return a+secs(s.dur)},0)/60));
-    open({title:'Top stories',eyebrow:'Wed 11 Nov · '+STORIES.length+' stories · about '+mins+' min',ph:'Search the stories',
-      filters:TN.filter(function(f){return STORIES.some(function(s){return TOPIC[s.tag]===f[0]})}),items:STORIES,
-      match:function(s,f){return TOPIC[s.tag]===f},text:function(s){return [s.tag,s.h,s.n,s.hap,s.why,s.you,s.src].join(' ')},
-      render:function(l){return l.map(function(s){var i=STORIES.indexOf(s);
-        return '<article class="fv-st"><div class="fv-st-t"><span class="qh-k '+s.chip+'"><i></i>'+s.tag+'</span><span class="qh-s">'+s.src+'</span></div>'+
-          '<h3>'+s.h+'</h3><span class="fv-st-n '+s.chip+'">'+s.n+'</span>'+
-          '<div class="fv-st-g"><div><small>What happened</small><p>'+s.hap+'</p></div><div><small>Why it matters</small><p>'+s.why+'</p></div><div><small>For you</small><p>'+s.you+'</p></div></div>'+
-          '<button type="button" class="linkbtn fv-st-go" data-fvstory="'+i+'">Open in News · listen '+s.dur+' →</button></article>'}).join('')},
-      foot:'Every figure comes from the source named on the story: NSE, BSE or MCX. On busier days the card shows the top 5 and this list has every story.'})})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fvstory]');if(!b)return;close();if(typeof go==='function')go(+b.dataset.fvstory);if(typeof show==='function')show('news')});
 })();</script>
 </body>
 </html>
