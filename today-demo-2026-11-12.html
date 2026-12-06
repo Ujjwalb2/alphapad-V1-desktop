@@ -1185,13 +1185,22 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .er-streak .linkbtn,.edr .linkbtn{align-self:flex-start;font-size:13px}
 .er-foot{margin-top:2px}
 .er-card[hidden]{display:none}
-.lv{position:relative;height:150px;margin:6px 0 2px}
-.lv::before{content:"";position:absolute;left:5px;top:8%;bottom:8%;width:2px;border-radius:2px;background:linear-gradient(var(--slate-500),var(--border-decorative) 50%,var(--teal))}
-.lv-row{position:absolute;left:0;right:0;transform:translateY(-50%);display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;font:var(--type-caption);color:var(--text-secondary)}
-.lv-row i{width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2px solid var(--surface-raised,#171B26)}
-.lv-row b{font:600 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
-.lv-r i{background:var(--slate-500)}.lv-s i{background:var(--teal)}.lv-m i{background:var(--text-tertiary)}.lv-m b{color:var(--text-secondary)}
-.lv-c i{background:var(--amber)}.lv-c span{color:var(--amber);font-weight:600}.lv-c b{font-size:16px}
+.er-hl{font-size:13px!important;white-space:nowrap}
+.edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
+.edr .sc-b b{font-size:13.5px;line-height:1.3}
+.lvh{position:relative;padding-top:20px;margin:2px 4px 0}
+.lvh-cl{position:absolute;top:0;transform:translateX(-50%);font:var(--type-caption);color:var(--amber);white-space:nowrap}.lvh-cl b{font:600 13px/1 var(--font-sans);font-variant-numeric:tabular-nums}
+.lvh-tr{position:relative;height:6px;border-radius:99px;background:var(--border-decorative)}
+.lvh-tr i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.lvh-band{transform:translateY(-50%)!important;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(0,201,154,.45),rgba(123,135,153,.45))}
+.lvh-mk{width:3px;height:14px;border-radius:2px}.lvh-mk.s{background:var(--teal)}.lvh-mk.r{background:var(--slate-500)}.lvh-mk.m{width:0;border-left:2px dashed var(--text-secondary);border-radius:0}
+.lvh-dot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px var(--surface-raised,#171B26)}
+.lvh-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.lvh-k span{display:grid;gap:3px;font:var(--type-caption);color:var(--text-tertiary)}.lvh-k .m{text-align:center}.lvh-k .r{text-align:right}
+.lvh-k i{display:none}
+.lvh-k b{font:600 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.lvh-k .s b{color:var(--teal)}.lvh-k .m b{color:var(--text-secondary)}
+.tm-card{gap:4px;padding:12px 16px}.tm-card .er-h{margin-bottom:4px}
 .tm-t{font:600 16px/1.3 var(--font-sans);color:var(--text-primary)}
 .tm-d{margin:0;font:var(--type-caption);line-height:1.5;color:var(--text-secondary)}
 @media (min-width:1600px){html.v1sb:not(.v1sb-open) body.brief{--rw:clamp(280px,17vw,340px);--g:32px;--ww:min(1200px,calc(100vw - var(--sbw) - var(--rw) - var(--g) - 48px));--ml:calc((100vw - var(--sbw) - var(--ww) - var(--rw) - var(--g)) / 2)}html.v1sb:not(.v1sb-open) body.brief .wrap{max-width:var(--ww);margin-left:var(--ml);margin-right:auto}html.v1sb:not(.v1sb-open) body.brief .edrail{display:flex}html.v1sb:not(.v1sb-open) body.brief .td-sched{display:none}}
@@ -1330,27 +1339,21 @@ body.dock-rail .edr{bottom:24px}
 
 <aside class="edrail edr" aria-label="Today's schedule">
   <div class="er-card">
-    <div class="er-h"><span class="eyebrow">Today's schedule</span><span class="er-src">Thu 12 Nov</span></div>
+    <div class="er-h"><span class="eyebrow" title="Times in IST">Today's schedule</span><button type="button" class="linkbtn er-hl" data-go="today">Week →</button></div>
     <ol class="js-sched sc-list sc-v"></ol>
-    <div class="er-src er-foot">Printed at 7:45 am · times in IST</div>
-    <button type="button" class="linkbtn" data-go="today">Week and IPOs →</button>
   </div>
   <div class="er-card er-opt lv-card">
-    <div class="er-h"><span class="eyebrow">Nifty levels</span><span class="er-src">Expiry Tue 17 Nov</span></div>
-    <div class="lv" role="img" aria-label="Nifty levels from options open interest: resistance 25,500, Wednesday close 25,255, max pain 25,100, support 25,000">
-      <div class="lv-row lv-r" style="top:8%"><i></i><span>Resistance</span><b>25,500</b></div>
-      <div class="lv-row lv-c" style="top:49%"><i></i><span>Wed close</span><b>25,255</b></div>
-      <div class="lv-row lv-m" style="top:75%"><i></i><span>Max pain</span><b>25,100</b></div>
-      <div class="lv-row lv-s" style="top:92%"><i></i><span>Support</span><b>25,000</b></div>
+    <div class="er-h"><span class="eyebrow" title="From options open interest, expiry Tue 17 Nov">Nifty levels</span><button type="button" class="linkbtn er-hl" data-go="markets">Options →</button></div>
+    <div class="lvh" role="img" aria-label="Nifty levels from options open interest: support 25,000, max pain 25,100, Wednesday close 25,255, resistance 25,500">
+      <div class="lvh-cl" style="left:50.8%">Close <b>25,255</b></div>
+      <div class="lvh-tr"><i class="lvh-band" style="left:8.3%;right:8.3%"></i><i class="lvh-mk s" style="left:8.3%"></i><i class="lvh-mk m" style="left:25.0%"></i><i class="lvh-mk r" style="left:91.7%"></i><i class="lvh-dot" style="left:50.8%"></i></div>
     </div>
-    <div class="er-src">From options open interest · NSE</div>
-    <button type="button" class="linkbtn" data-go="markets">Options in Markets →</button>
+    <div class="lvh-k"><span class="s"><i></i>Support<b>25,000</b></span><span class="m"><i></i>Max pain<b>25,100</b></span><span class="r"><i></i>Resistance<b>25,500</b></span></div>
   </div>
   <div class="er-card er-opt tm-card">
-    <div class="er-h"><span class="eyebrow">Term of the day</span><span class="er-src">From story 2</span></div>
+    <div class="er-h"><span class="eyebrow">Term of the day</span><button type="button" class="linkbtn er-hl" data-go="learn">Learn →</button></div>
     <b class="tm-t">Short covering</b>
     <p class="tm-d">Traders who bet on a fall buy back, and that buying lifts the price.</p>
-    <button type="button" class="linkbtn" data-go="learn">Learn in 60 seconds →</button>
   </div>
 </aside>
 
