@@ -1119,7 +1119,9 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 <style>/*edition-rails*/
 :root{--sbw:0px}html.v1sb{--sbw:72px}html.v1sb.v1sb-open{--sbw:232px}
 @media (min-width:1400px){html.v1sb body.brief .wrap{max-width:1200px}}
-.bs-past{margin-left:auto;font-size:13px}
+.bs-past{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:var(--radius-pill);border:1px solid var(--border-decorative);background:none;color:var(--text-secondary);font:500 12px/1 var(--font-sans);cursor:pointer;white-space:nowrap}
+.bs-past svg{width:13px;height:13px}
+.bs-past:hover{border-color:var(--border-control);color:var(--text-primary)}
 .fp-g{margin-top:var(--space-12,12px)}
 .fp-card{display:flex;flex-direction:column}
 .fp-list{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px}
@@ -1322,7 +1324,7 @@ body.dock-rail .edr{bottom:24px}
   <!-- Short summary: the big date card and market tiles live on Home, so the brief doesn't repeat them.
        The hero markup above stays in the file (hidden here) because Home is built from it. -->
   <section class="brief-sum" aria-label="Today in short">
-    <div class="bs-top"><a class="bs-back" href="idea-b-dashboard.html" aria-label="Back to your dashboard" title="Back to your dashboard">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><button type="button" class="linkbtn bs-past" data-go="archive">Past editions →</button></div>
+    <div class="bs-top"><a class="bs-back" href="idea-b-dashboard.html" aria-label="Back to your dashboard" title="Back to your dashboard">←</a><span class="eyebrow">Edition 144 · Thursday 12 November</span><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span><button type="button" class="bs-past" data-go="archive" title="Open earlier briefs"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Past editions</button></div>
   </section>
 </div>
 
