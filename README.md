@@ -36,6 +36,7 @@ Market facts come only from exchanges, regulators and government bodies. No brok
 | NSE | [Participant-wise open interest](https://www.nseindia.com/all-reports-derivatives) | Index futures positions held by FIIs, clients, DIIs and proprietary traders | Every trading day after close |
 | NSE | [F&O bhavcopy](https://www.nseindia.com/all-reports-derivatives) | Open interest by strike, put-call ratio, max pain | Every trading day after close |
 | BSE | [Derivatives bhavcopy](https://www.bseindia.com/markets/marketinfo/bhavcopy) | Sensex options open interest by strike, for max pain | Every trading day after close |
+| NSE | [Bulk and block deals](https://www.nseindia.com/report-detail/display-bulk-and-block-deals) | Large trades by funds, promoters and traders | Every trading day after 5 pm |
 | NSE | [Corporate announcements](https://www.nseindia.com/companies-listing/corporate-filings-announcements) | Company filings: results, orders, management changes, regulatory notices | Through the day |
 | BSE | [Corporate announcements](https://www.bseindia.com/corporates/ann.html) | Backup for company filings, and BSE-only companies | Through the day |
 | NSE | [Exchange circulars](https://www.nseindia.com/resources/exchange-communication-circulars) | Lot size changes, F&O contract changes, trading rules | As issued |
