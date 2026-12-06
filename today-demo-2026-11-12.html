@@ -647,9 +647,22 @@ body.clean .anno{display:none}
 .three p{margin:2px 0 0;color:var(--text-secondary)}
 .for-you{padding:var(--space-12);border-radius:var(--radius-8);background:var(--surface-glass);border:1px solid var(--border-decorative)}
 .for-you p{color:var(--text-primary)}
-.visual{border-radius:var(--radius-16);background:var(--surface-canvas);border:1px solid var(--border-decorative);padding:var(--space-20);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-12)}
-.visual .big{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);font-variant-numeric:tabular-nums;padding-left:var(--space-12);border-left:3px solid var(--vis,var(--blue))}
-.visual svg{display:block;width:100%;height:110px}
+/* News story: full width, headline and key figure on one line, then three columns */
+.ns-stack{display:grid}
+.ns-stack>.ns{grid-area:1/1;visibility:hidden}.ns-stack>.ns.on{visibility:visible}
+.slide.ns{display:flex;flex-direction:column;min-height:0}
+.ns-meta{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.ns-src{font:var(--type-caption);color:var(--text-tertiary)}
+.ns-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:12px;align-items:center;margin:16px 0 22px}
+.slide.ns h3{margin:0;font:600 28px/1.25 var(--font-sans);letter-spacing:-.3px;max-width:26em}
+.ns-fig{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px;border-left:3px solid var(--vis,var(--blue))}
+.ns-three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);align-items:start;border-top:1px solid var(--border-decorative);padding-top:20px}
+.ns-three>div{padding:0 24px}.ns-three>div:first-child{padding-left:0}
+.ns-three>div:nth-child(2){border-left:1px solid var(--border-decorative)}
+.ns-three p{margin:8px 0 0;font:400 14.5px/1.6 var(--font-sans);color:var(--text-secondary)}
+.ns-three .for-you{margin-left:8px;padding:14px 16px;border-radius:var(--radius-12,12px);background:rgba(63,91,217,.10);border:1px solid rgba(63,91,217,.28)}
+.ns-three .for-you p{color:var(--text-primary)}
+@media (max-width:860px){.ns-head{grid-template-columns:1fr}.ns-three{grid-template-columns:1fr;gap:16px}.ns-three>div{padding:0!important;border-left:0!important}.ns-three .for-you{margin:0;padding:14px 16px!important}.slide.ns h3{font:var(--type-title)}}
 .slide-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12);margin-top:var(--space-16);flex-wrap:wrap}
 .navbtns{display:flex;gap:var(--space-8);align-items:center}
 .round{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-control);background:none;color:var(--text-primary);cursor:pointer;font-size:16px;flex:none}
@@ -1777,16 +1790,12 @@ function countUp(){const el=$('#bigN');if(!el)return;const to=+el.dataset.to,t0=
 const TILES=[['Nifty 50','25,255.05','+0.84%',1,1],['Sensex','81,879.40','+0.95%',1,2],['India VIX','17.56','+0.77%',1,3],['Nifty Bank','60,792.40','+1.76%',1,4],['Gold (MCX)','₹1,41,580','+0.75%',1,5],['Silver (MCX)','₹1,87,910','+2.92%',1,6]];
 
 let si=0;
-function slideVisual(s){
-  if(s.series)return spark(walk(s.series[0],100,s.series[1]*.08,s.series[2]),300,110,null,true);
-  if(s.steps){const v=s.steps,w=300,h=110,mx=Math.max(...v)+.25,mn=Math.min(...v)-.25,bw=w/v.length-10;
-    return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${v.map((x,i)=>{const bh=(x-mn)/(mx-mn)*(h-22);return `<rect x="${i*(bw+10)+5}" y="${h-bh}" width="${bw}" height="${bh}" rx="3" fill="${i===v.length-1?s.vis:'var(--border-decorative)'}"/><text x="${i*(bw+10)+5+bw/2}" y="${h-bh-5}" font-size="10" text-anchor="middle" fill="var(--text-tertiary)" font-family="Inter">${x}</text>`}).join('')}</svg>`}
-  if(s.ipo)return `<div class="stepper" style="margin:8px 0">${['Opens','Closes','Allotment','Lists'].map((l,i)=>`<div class="step ${i===0?'now':''}"><i></i>${l}<b>${['11 Nov','13 Nov','16 Nov','18 Nov'][i]}</b></div>`).join('')}</div>`;
-  return ''}
-function renderSlide(){const s=STORIES[si];
-  $('#slide').innerHTML=`<div class="slide"><div><div class="tag"><span class="chip ${s.chip}">${s.tag}</span><span class="src">Story ${si+1} of 5 · ${s.dur} listen</span></div><h3>${s.h}</h3>
-   <div class="three"><div><div class="eyebrow">What happened</div><p>${s.hap}</p></div><div><div class="eyebrow">Why it matters</div><p>${s.why}</p></div><div class="for-you"><div class="eyebrow">For you</div><p>${s.you}</p></div></div></div>
-   <div class="visual" style="--vis:${s.vis}"><div class="big">${s.n}</div>${slideVisual(s)}<div class="src">Source: ${s.src} · Story so far · Share</div></div></div>`;
+function renderSlide(){const host=$('#slide');
+  if(!host.dataset.built){host.dataset.built=1;host.className='ns-stack';
+    host.innerHTML=STORIES.map((s,i)=>`<article class="slide ns" aria-hidden="true"><div class="ns-meta"><div class="tag"><span class="chip ${s.chip}">${s.tag}</span><span class="src">Story ${i+1} of 5 · ${s.dur} listen</span></div><span class="ns-src">Source: ${s.src}</span></div>
+     <div class="ns-head"><h3>${s.h}</h3><div class="ns-fig" style="--vis:${s.vis}">${s.n}</div></div>
+     <div class="ns-three"><div><div class="eyebrow">What happened</div><p>${s.hap}</p></div><div><div class="eyebrow">Why it matters</div><p>${s.why}</p></div><div class="for-you"><div class="eyebrow">For you</div><p>${s.you}</p></div></div></article>`).join('')}
+  [...host.children].forEach((el,i)=>{el.classList.toggle('on',i===si);el.setAttribute('aria-hidden',String(i!==si))});
   $('#segs').innerHTML=STORIES.map((_,i)=>`<button aria-label="Story ${i+1}" class="${i<si?'done':i===si?'now':''}"></button>`).join('');
   $('#counter').textContent=`${si+1} / 5`}
 function go(i){si=(i+5)%5;renderSlide()}
