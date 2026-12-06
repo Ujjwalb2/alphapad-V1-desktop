@@ -656,13 +656,16 @@ body.clean .anno{display:none}
 .ns-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;row-gap:12px;align-items:center;margin:16px 0 22px}
 .slide.ns h3{margin:0;font:600 28px/1.25 var(--font-sans);letter-spacing:-.3px;max-width:26em}
 .ns-fig{font:var(--type-headline-lg);letter-spacing:var(--ls-headline-lg);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px;border-left:3px solid var(--vis,var(--blue))}
-.ns-three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);align-items:start;border-top:1px solid var(--border-decorative);padding-top:20px}
-.ns-three>div{padding:0 24px}.ns-three>div:first-child{padding-left:0}
-.ns-three>div:nth-child(2){border-left:1px solid var(--border-decorative)}
-.ns-three p{margin:8px 0 0;font:400 14.5px/1.6 var(--font-sans);color:var(--text-secondary)}
-.ns-three .for-you{margin-left:8px;padding:14px 16px;border-radius:var(--radius-12,12px);background:rgba(63,91,217,.10);border:1px solid rgba(63,91,217,.28)}
-.ns-three .for-you p{color:var(--text-primary)}
-@media (max-width:860px){.ns-head{grid-template-columns:1fr}.ns-three{grid-template-columns:1fr;gap:16px}.ns-three>div{padding:0!important;border-left:0!important}.ns-three .for-you{margin:0;padding:14px 16px!important}.slide.ns h3{font:var(--type-title)}}
+/* three equal tiles: labels line up, same height, For you stands out */
+.ns-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.ns-three>div{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:var(--radius-12,12px);background:var(--surface-canvas);border:1px solid var(--border-decorative)}
+.ns-lb{display:flex;align-items:center;gap:8px;font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary)}
+.ns-lb svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ns-three p{margin:0;font:400 14.5px/1.6 var(--font-sans);color:var(--text-secondary)}
+.ns-three .for-you{background:rgba(63,91,217,.10);border-color:rgba(63,91,217,.32)}
+.ns-three .for-you .ns-lb{color:#9FB0FF}.ns-three .for-you p{color:var(--text-primary)}
+:root[data-theme="light"] .ns-three .for-you .ns-lb{color:#3F5BD9}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ns-three .for-you .ns-lb{color:#3F5BD9}}
+@media (max-width:860px){.ns-head{grid-template-columns:1fr}.ns-three{grid-template-columns:1fr;gap:10px}.slide.ns h3{font:var(--type-title)}}
 .slide-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12);margin-top:var(--space-16);flex-wrap:wrap}
 .navbtns{display:flex;gap:var(--space-8);align-items:center}
 .round{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-control);background:none;color:var(--text-primary);cursor:pointer;font-size:16px;flex:none}
@@ -1794,7 +1797,7 @@ function renderSlide(){const host=$('#slide');
   if(!host.dataset.built){host.dataset.built=1;host.className='ns-stack';
     host.innerHTML=STORIES.map((s,i)=>`<article class="slide ns" aria-hidden="true"><div class="ns-meta"><div class="tag"><span class="chip ${s.chip}">${s.tag}</span><span class="src">Story ${i+1} of 5 · ${s.dur} listen</span></div><span class="ns-src">Source: ${s.src}</span></div>
      <div class="ns-head"><h3>${s.h}</h3><div class="ns-fig" style="--vis:${s.vis}">${s.n}</div></div>
-     <div class="ns-three"><div><div class="eyebrow">What happened</div><p>${s.hap}</p></div><div><div class="eyebrow">Why it matters</div><p>${s.why}</p></div><div class="for-you"><div class="eyebrow">For you</div><p>${s.you}</p></div></div></article>`).join('')}
+     <div class="ns-three"><div><div class="ns-lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v16H7a2 2 0 0 1-2-2zM16 8h3v10a2 2 0 0 1-2 2M8.5 8.5h4M8.5 12h4M8.5 15.5h4"/></svg>What happened</div><p>${s.hap}</p></div><div><div class="ns-lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Why it matters</div><p>${s.why}</p></div><div class="for-you"><div class="ns-lb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>For you</div><p>${s.you}</p></div></div></article>`).join('')}
   [...host.children].forEach((el,i)=>{el.classList.toggle('on',i===si);el.setAttribute('aria-hidden',String(i!==si))});
   $('#segs').innerHTML=STORIES.map((_,i)=>`<button aria-label="Story ${i+1}" class="${i<si?'done':i===si?'now':''}"></button>`).join('');
   $('#counter').textContent=`${si+1} / 5`}
