@@ -1221,13 +1221,19 @@ html.rwd-open .ob-tip,html.rwd-open .ob-ov{visibility:hidden}
 .er-foot{margin-top:2px}
 .er-card[hidden]{display:none}
 .edr .er-sch{flex:1 1 auto;min-height:0}
-.edr .er-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
-.edr .er-scroll::-webkit-scrollbar{display:none}
+.edr .er-sch{position:relative}
+.edr .er-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-10px;padding-right:4px}
+/* a thin scrollbar that stays visible, so it is clear the list goes on */
+.edr .er-scroll::-webkit-scrollbar{width:6px}
+.edr .er-scroll::-webkit-scrollbar-track{background:rgba(127,127,127,.10);border-radius:99px}
+.edr .er-scroll::-webkit-scrollbar-thumb{background:var(--border-control);border-radius:99px}
+.edr .er-scroll::-webkit-scrollbar-thumb:hover{background:var(--text-tertiary)}
+@supports (-moz-appearance:none){.edr .er-scroll{scrollbar-width:thin;scrollbar-color:var(--border-control) rgba(127,127,127,.10)}}
 .er-tm[hidden]{display:none}
 .er-tmh{margin-top:6px;padding:12px 0 2px;border-top:1px solid var(--border-decorative);font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary)}
 .edr .er-sch .er-tml li{grid-template-columns:minmax(0,1fr)}.edr .er-sch .er-tml li:first-child{border-top:0}
 .sc-list li.k-earn .sc-b span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#4C8DFF}
-.edr .er-sch.er-more .er-scroll{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.edr .er-sch.er-more::after{content:"";position:absolute;left:16px;right:24px;bottom:14px;height:26px;background:linear-gradient(transparent,var(--surface-raised,#171B26));pointer-events:none}
 .er-hl{font-size:13px!important;white-space:nowrap}
 .edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
 .edr .sc-b b{font-size:13.5px;line-height:1.3}
@@ -2498,7 +2504,8 @@ var tabsBar=document.querySelector('nav.stabs'),rq=0;
 function railTop(){rq=0;if(!edr||!tabsBar||getComputedStyle(edr).display==='none')return;edr.style.top=Math.round(tabsBar.getBoundingClientRect().bottom+16)+'px';railFit()}
 /* player, schedule and streak always show; on short screens the schedule scrolls inside its card */
 var lastNext=null;
-function railFit(){var s=edr.querySelector('.er-sch .er-scroll');if(!s)return;var more=s.scrollHeight>s.clientHeight+1;s.parentNode.classList.toggle('er-more',more);
+function railFit(){var s=edr.querySelector('.er-sch .er-scroll');if(!s)return;var more=s.scrollHeight>s.clientHeight+1;s.parentNode.classList.toggle('er-more',more&&s.scrollTop+s.clientHeight<s.scrollHeight-2);
+  if(!s.dataset.w){s.dataset.w=1;s.addEventListener('scroll',function(){s.parentNode.classList.toggle('er-more',s.scrollTop+s.clientHeight<s.scrollHeight-2)},{passive:true})}
   var n=s.querySelector('li.next'),k=n?n.textContent:'';if(k!==lastNext||!more){lastNext=more?k:null;s.scrollTop=more&&n?n.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop:0}}
 addEventListener('scroll',function(){if(!rq)rq=requestAnimationFrame(railTop)},{passive:true});addEventListener('resize',railTop);railTop();
 /* Full day: the schedule sits in the right rail on wide screens, and at the top of Today otherwise */
