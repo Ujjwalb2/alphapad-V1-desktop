@@ -2047,8 +2047,8 @@ const TK=[
  {k:'nifty',label:'Nifty 50',v:25255.05,c:0.84,dp:2},
  {k:'sensex',label:'Sensex',v:81879.40,c:0.95,dp:2},
  {k:'vix',label:'India VIX',v:17.56,c:0.77,dp:2},
- {k:'gold',label:'Gold MCX',v:141580,c:0.75,dp:0,pre:'₹'},
- {k:'silver',label:'Silver MCX',v:187910,c:2.92,dp:0,pre:'₹'},
+ {k:'gold',label:'Gold MCX',v:139716,c:-0.58,dp:0,pre:'₹'},
+ {k:'silver',label:'Silver MCX',v:184525,c:1.07,dp:0,pre:'₹'},
 ];
 const tkFmt=t=>t.v==null?'':(t.flow&&t.v<0?'−':'')+(t.pre||'')+Math.abs(t.v).toLocaleString('en-IN',{minimumFractionDigits:t.dp,maximumFractionDigits:t.dp})+(t.suf||'');
 const tkCh=t=>t.c==null?'':`${Math.abs(t.c).toFixed(2)}%`;
@@ -2347,7 +2347,7 @@ hlShow(hi,false);
   c.addEventListener('focusin',()=>hold=true);c.addEventListener('focusout',()=>hold=false);
   setInterval(()=>{if(!hold&&!document.hidden)hlShow(hi+1,true)},5000)}
 if(location.hash==='#learn')setTimeout(()=>{const t=getComputedStyle($('#learnRow')).display!=='none'?$('#learnRow'):$('#learnCard');t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('pulse')},400);
-const TOC=[{"h": "Foreign investors buy ₹12,563 crore of shares", "d": "0:40"}, {"h": "FIIs close about 70% of their bets against the Nifty", "d": "0:36"}, {"h": "Banks lead the bounce; PSU banks jump 2.94%", "d": "0:42"}, {"h": "Smaller companies beat the Nifty", "d": "0:38"}, {"h": "Silver jumps 2.92%; gold up 0.75% on MCX", "d": "0:30"}];
+const TOC=[{"h": "Foreign investors buy ₹12,563 crore of shares", "d": "0:40"}, {"h": "FIIs close about 70% of their bets against the Nifty", "d": "0:36"}, {"h": "Banks lead the bounce; PSU banks jump 2.94%", "d": "0:42"}, {"h": "Smaller companies beat the Nifty", "d": "0:38"}, {"h": "Silver up 1.07%, gold down 0.58% on MCX", "d": "0:42"}];
 $('#toc').innerHTML=TOC.map((x,i)=>`<li><button data-ch="${i+1}"><span class="n">${i+1}</span><span class="h">${x.h}</span><span class="d">${x.d}</span></button></li>`).join('');
 $('#learnRow').innerHTML=LEARN.map(x=>`<article class="card lcard hl lr3"><div class="hc-head"><span class="eyebrow">${x.kind}</span></div><div class="lr3-b"><div class="lr3-t"><h3 class="term">${x.h}</h3><p class="one">${x.one}</p></div>${LVIZ[x.id]||''}</div><div class="hc-foot"><a class="linkbtn" href="today-demo-2026-11-12.html#learn" style="font:var(--type-caption)">Open in the full brief →</a><button class="got" data-learn="${x.id}">✓ Got it</button></div></article>`).join('');
 renderStreak();
@@ -2355,7 +2355,7 @@ renderStreak();
 document.addEventListener('click',e=>{const m=$('#apMenu'),b=$('#apMore');if(b.contains(e.target)){m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}else if(!m.contains(e.target)||e.target.closest('a')){m.hidden=true;b.setAttribute('aria-expanded','false')}});
 /* ================= AUDIO (same file and chapters as the full brief) ================= */
 const AUD=new Audio('demo/springpad-today-2026-11-12.m4a');AUD.preload='metadata';
-const CH=[{t:'Market in 30 seconds',start:0.0},{t:'Foreign investors are back',start:39.32},{t:'FIIs cover their shorts',start:78.41},{t:'Banks lead the bounce',start:107.06},{t:'Smaller companies beat the Nifty',start:140.09},{t:'Silver and gold climb',start:170.9},{t:'Quick hits, term of the day, sign-off',start:202.48}];
+const CH=[{t:'Market in 30 seconds',start:0.0},{t:'Foreign investors are back',start:39.32},{t:'FIIs cover their shorts',start:78.41},{t:'Banks lead the bounce',start:107.06},{t:'Smaller companies beat the Nifty',start:140.09},{t:'Silver up, gold down',start:170.9},{t:'Quick hits, term of the day, sign-off',start:213.23}];
 $('#chapters').innerHTML=CH.map((c,i)=>`<button aria-label="Chapter ${i+1}: ${c.t}"></button>`).join('');
 let ch=-1,playing=false,sp=0;const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function showChapter(i){if(i===ch)return;ch=i;[...$('#chapters').children].forEach((b,j)=>b.className=j<i?'done':j===i?'now':'');$('#pSub').textContent=CH[i].t}
