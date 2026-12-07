@@ -1283,7 +1283,16 @@ a.bs-past{text-decoration:none}
 /* when the right panel is on screen the race lives there, so Markets does not repeat it */
 @media (min-width:1340px){html.v1sb:not(.v1sb-open) body.brief .wrap .mk-race{display:none}}
 @media (min-width:1440px){html.v1sb.v1sb-open body.brief .wrap .mk-race{display:none}}
-.sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
+.sk-card{gap:12px;padding:14px 16px}.sk-card .er-h{margin-bottom:0}
+/* this week in the streak card: done days filled, today ringed, holiday and weekend outlined */
+.sk-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 2px}
+.sk-wk span{display:grid;justify-items:center;gap:6px;font:500 11px/1 var(--font-sans);color:var(--text-tertiary)}
+.sk-wk i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--font-sans);font-style:normal;background:transparent;box-shadow:inset 0 0 0 1px var(--border-control,#3A475C);color:var(--text-tertiary)}
+.sk-wk .done i{background:var(--teal);box-shadow:none;color:var(--navy-900,#0B1220)}
+.sk-wk .today{color:var(--text-primary);font-weight:600}.sk-wk .today i{background:transparent;box-shadow:inset 0 0 0 2px var(--teal)}
+.sk-wk .today.done i{background:var(--teal);box-shadow:none}
+.sk-wk .hol i,.sk-wk .off i{box-shadow:inset 0 0 0 1px var(--border-decorative)}.sk-wk .off{opacity:.6}
+.sk-meta{margin:0;font:var(--type-caption);color:var(--text-tertiary)}
 .sk-n{font:var(--type-caption);color:var(--text-secondary);white-space:nowrap}.sk-n b{font:600 15px/1 var(--font-sans);color:var(--text-primary);font-variant-numeric:tabular-nums}
 .sk-p{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .sk-l{font:var(--type-caption);color:var(--text-secondary)}
@@ -1431,8 +1440,10 @@ body.dock-rail .edr{bottom:24px}
 <aside class="edrail edr" aria-label="Your streak and this month's race">
   <div class="er-card sk-card">
     <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
+    <div class="sk-wk" role="img" aria-label="This week: Monday done, Tuesday market holiday, Wednesday done, Thursday today"><span class="done" title="Mon 9 Nov · done"><i>✓</i>M</span><span class="hol" title="Tue 10 Nov · market holiday"><i>–</i>T</span><span class="done" title="Wed 11 Nov · done"><i>✓</i>W</span><span class="today" title="Thu 12 Nov · today"><i></i>T</span><span class="" title="Fri 13 Nov · coming up"><i></i>F</span><span class="off" title="Sat · weekend"><i></i>S</span><span class="off" title="Sun · weekend"><i></i>S</span></div>
     <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
     <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
+    <p class="sk-meta">Longest 23 days · market days only</p>
   </div>
   <div class="er-card er-race" role="group" aria-label="This month's race, change from the 9 Oct close to the 11 Nov close">
     <div class="er-h"><span class="eyebrow">This month's race</span><span class="er-src">9 Oct – 11 Nov</span></div>
@@ -2645,6 +2656,7 @@ function paint(){
   var n=Math.min(3,(get(KEY,[])||[]).length),done=n>=3||!!get(DONE,0);if(done)n=3;
   var pl=document.querySelector('.rwd-pill'),pb=pl&&pl.querySelector('b'),base=pb&&+pb.textContent?+pb.textContent-(pl.classList.contains('all')?1:0):BASE,s=base+(done?1:0);
   card.classList.toggle('done',done);
+  var td=card.querySelector('.sk-wk .today');if(td){td.classList.toggle('done',done);td.querySelector('i').textContent=done?'✓':''}
   card.querySelector('.sk-n b').textContent=s;
   card.querySelector('.sk-l').textContent=done?'Kept ✓':n+' of 3 ideas';
   [].forEach.call(card.querySelectorAll('.sk-bar i'),function(b,i){b.classList.toggle('on',i<n)});
