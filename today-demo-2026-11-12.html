@@ -1237,8 +1237,7 @@ a.bs-past{text-decoration:none}
 .er-streak .linkbtn,.edr .linkbtn{align-self:flex-start;font-size:13px}
 .er-foot{margin-top:2px}
 .er-card[hidden]{display:none}
-.edr .er-sch{flex:1 1 auto;min-height:0}
-.edr .er-sch{position:relative}
+.edr .er-fill{flex:1 1 auto;min-height:0;position:relative}
 .edr .er-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-10px;padding-right:4px}
 /* a thin scrollbar that stays visible, so it is clear the list goes on */
 .edr .er-scroll::-webkit-scrollbar{width:6px}
@@ -1246,12 +1245,34 @@ a.bs-past{text-decoration:none}
 .edr .er-scroll::-webkit-scrollbar-thumb{background:var(--border-control);border-radius:99px}
 .edr .er-scroll::-webkit-scrollbar-thumb:hover{background:var(--text-tertiary)}
 @supports (-moz-appearance:none){.edr .er-scroll{scrollbar-width:thin;scrollbar-color:var(--border-control) rgba(127,127,127,.10)}}
-.er-tm[hidden]{display:none}
-.er-tmh{margin-top:6px;padding:12px 0 2px;border-top:1px solid var(--border-decorative);font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary)}
-.edr .er-sch .er-tml li{grid-template-columns:minmax(0,1fr)}.edr .er-sch .er-tml li:first-child{border-top:0}
 .sc-list li.k-earn .sc-b span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#4C8DFF}
-.edr .er-sch.er-more::after{content:"";position:absolute;left:16px;right:24px;bottom:14px;height:26px;background:linear-gradient(transparent,var(--surface-raised,#171B26));pointer-events:none}
+.edr .er-fill.er-more::after{content:"";position:absolute;left:16px;right:24px;bottom:14px;height:26px;background:linear-gradient(transparent,var(--surface-raised,#171B26));pointer-events:none}
 .er-hl{font-size:13px!important;white-space:nowrap}
+/* Today's poll (right panel) */
+.er-poll .er-scroll{display:flex;flex-direction:column;gap:10px}
+.pl-n{font:500 12px/1.2 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.pl-q{margin:0;font:500 14px/1.45 var(--font-sans);color:var(--text-primary)}
+.pl-opts{display:flex;flex-direction:column;gap:6px}
+.pl-o{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:9px 12px;border:1px solid var(--border-control,#2E3A4F);border-radius:10px;background:none;color:var(--text-primary);font:500 13px/1.3 var(--font-sans);text-align:left;cursor:pointer;transition:border-color .15s}
+.pl-o:hover{border-color:#3F5BD9}
+.pl-o:focus-visible{outline:2px solid #3F5BD9;outline-offset:2px}
+.pl-bar{position:absolute;inset:0 auto 0 0;width:0;background:rgba(127,127,127,.12);transition:width .45s ease}
+.pl-t,.pl-p{position:relative}
+.pl-p{font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.er-poll:not(.voted) .pl-p{visibility:hidden}
+.pl-o.on{border-color:#3F5BD9}
+.pl-o.on .pl-bar{background:rgba(63,91,217,.20)}
+.pl-o.on .pl-t::after{content:" ✓";color:#9FB0FF}
+.pl-o.on .pl-p{color:var(--text-primary)}
+.pl-note{margin:0;font:var(--type-caption);color:var(--text-tertiary)}
+.pl-y{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-decorative)}
+.pl-yh{font:600 11px/1.2 var(--font-sans);letter-spacing:.6px;text-transform:uppercase;color:var(--text-tertiary)}
+.pl-yq{margin:6px 0 8px;font:500 13px/1.4 var(--font-sans);color:var(--text-secondary)}
+.pl-ys{height:6px;border-radius:99px;background:rgba(127,127,127,.18);overflow:hidden}.pl-ys i{display:block;height:100%;background:var(--teal)}
+.pl-yl{display:flex;justify-content:space-between;margin-top:4px;font:500 12px/1.2 var(--font-sans);color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.pl-ya{margin:8px 0 0;font:13px/1.4 var(--font-sans);color:var(--text-secondary)}.pl-ya b{color:var(--teal);font-weight:600}
+.pl-src{margin:0;font:var(--type-caption);color:var(--text-tertiary)}
+:root[data-theme="light"] .pl-o.on .pl-t::after{color:#3F5BD9}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pl-o.on .pl-t::after{color:#3F5BD9}}
 .edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
 .edr .sc-b b{font-size:13.5px;line-height:1.3}
 .sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
@@ -1399,15 +1420,31 @@ body.dock-rail .edr{bottom:24px}
   </div>
 </nav>
 
-<aside class="edrail edr" aria-label="Today's schedule">
+<aside class="edrail edr" aria-label="Your streak and today's poll">
   <div class="er-card sk-card">
     <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
     <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
     <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
   </div>
-  <div class="er-card er-sch">
-    <div class="er-h"><span class="eyebrow" title="Times in IST">Today's schedule</span><button type="button" class="linkbtn er-hl" data-go="today">Week →</button></div>
-    <div class="er-scroll"><ol class="js-sched sc-list sc-v"></ol><div class="er-tm" hidden><div class="er-tmh"></div><ol class="sc-list er-tml"></ol></div></div>
+  <div class="er-card er-fill er-poll">
+    <div class="er-h"><span class="eyebrow">Today's poll</span><span class="pl-n">1,284 votes</span></div>
+    <div class="er-scroll">
+      <p class="pl-q">October's CPI inflation comes out at 4 pm. What do you expect?</p>
+      <div class="pl-opts" role="group" aria-label="Your answer">
+        <button type="button" class="pl-o" data-k="hi" aria-pressed="false"><i class="pl-bar"></i><span class="pl-t">Higher than September</span><span class="pl-p"></span></button>
+        <button type="button" class="pl-o" data-k="same" aria-pressed="false"><i class="pl-bar"></i><span class="pl-t">About the same</span><span class="pl-p"></span></button>
+        <button type="button" class="pl-o" data-k="lo" aria-pressed="false"><i class="pl-bar"></i><span class="pl-t">Lower than September</span><span class="pl-p"></span></button>
+      </div>
+      <p class="pl-note" aria-live="polite">Tap an answer to see how others voted</p>
+      <div class="pl-y">
+        <div class="pl-yh">Yesterday's poll</div>
+        <p class="pl-yq">Will foreign investors be net buyers on Wednesday?</p>
+        <div class="pl-ys" aria-label="Yes 61 percent, No 39 percent"><i style="width:61%"></i></div>
+        <div class="pl-yl"><span>Yes 61%</span><span>No 39%</span></div>
+        <p class="pl-ya"><b>Answer: yes.</b> FIIs bought ₹12,563 crore (NSE, provisional).</p>
+      </div>
+      <p class="pl-src">Sample votes</p>
+    </div>
   </div>
 </aside>
 
@@ -2518,7 +2555,7 @@ var tabsBar=document.querySelector('nav.stabs'),rq=0;
 function railTop(){rq=0;if(!edr||!tabsBar||getComputedStyle(edr).display==='none')return;edr.style.top=Math.round(tabsBar.getBoundingClientRect().bottom+16)+'px';railFit()}
 /* player, schedule and streak always show; on short screens the schedule scrolls inside its card */
 var lastNext=null;
-function railFit(){var s=edr.querySelector('.er-sch .er-scroll');if(!s)return;var more=s.scrollHeight>s.clientHeight+1;s.parentNode.classList.toggle('er-more',more&&s.scrollTop+s.clientHeight<s.scrollHeight-2);
+function railFit(){var s=edr.querySelector('.er-fill .er-scroll');if(!s)return;var more=s.scrollHeight>s.clientHeight+1;s.parentNode.classList.toggle('er-more',more&&s.scrollTop+s.clientHeight<s.scrollHeight-2);
   if(!s.dataset.w){s.dataset.w=1;s.addEventListener('scroll',function(){s.parentNode.classList.toggle('er-more',s.scrollTop+s.clientHeight<s.scrollHeight-2)},{passive:true})}
   var n=s.querySelector('li.next'),k=n?n.textContent:'';if(k!==lastNext||!more){lastNext=more?k:null;s.scrollTop=more&&n?n.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop:0}}
 addEventListener('scroll',function(){if(!rq)rq=requestAnimationFrame(railTop)},{passive:true});addEventListener('resize',railTop);railTop();
@@ -2618,17 +2655,19 @@ function watch(){var pl=document.querySelector('.rwd-pill');if(pl&&window.Mutati
 if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)});
 })();</script>
 
-<script>/* Right panel: the next day's events under today's schedule, from the calendar's EVENTS */
+<script>/* Right panel: today's poll. Your answer stays on this device; the other votes are sample numbers. */
 (function(){
-var box=document.querySelector('.edr .er-tm');if(!box||typeof EVENTS==='undefined'||typeof TODAY==='undefined')return;
-var L={ipo:'IPO',earn:'Results',fno:'F&amp;O',eco:'Economy',hol:'Market'},DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-for(var i=1;i<=7;i++){var d=new Date(TODAY);d.setDate(d.getDate()+i);
-  var ev=EVENTS.filter(function(e){return e.d.getFullYear()===d.getFullYear()&&e.d.getMonth()===d.getMonth()&&e.d.getDate()===d.getDate()});
-  if(!ev.length)continue;
-  box.querySelector('.er-tmh').textContent=(i===1?'Tomorrow · ':'')+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
-  box.querySelector('.er-tml').innerHTML=ev.map(function(e){return '<li class="k-'+e.t+'"><span class="sc-b"><b>'+e.title+'</b><span>'+(L[e.t]||'')+(e.note?' · '+e.note:'')+'</span></span></li>'}).join('');
-  box.hidden=false;dispatchEvent(new Event('resize'));break}
-})();</script>
+var c=document.querySelector('.er-poll');if(!c)return;
+var K='apv1-poll-2026-11-12',base={hi:296,same:402,lo:586},pick=null;
+try{pick=localStorage.getItem(K)}catch(e){}if(!(pick in base))pick=null;
+var opts=[].slice.call(c.querySelectorAll('.pl-o')),n=c.querySelector('.pl-n'),note=c.querySelector('.pl-note');
+function draw(){var v={},tot=0,k;for(k in base){v[k]=base[k]+(pick===k?1:0);tot+=v[k]}
+  n.textContent=tot.toLocaleString('en-IN')+' votes';c.classList.toggle('voted',!!pick);
+  opts.forEach(function(b){var k=b.dataset.k,p=Math.round(v[k]*100/tot);b.querySelector('.pl-p').textContent=p+'%';
+    b.querySelector('.pl-bar').style.width=pick?p+'%':'0';b.classList.toggle('on',pick===k);b.setAttribute('aria-pressed',String(pick===k))});
+  note.textContent=pick?"Saved. You'll see the answer in tomorrow's brief.":'Tap an answer to see how others voted'}
+opts.forEach(function(b){b.addEventListener('click',function(){pick=b.dataset.k;try{localStorage.setItem(K,pick)}catch(e){}draw()})});
+draw()})();</script>
 <script>/* Quick hits data (top 6 in the card) and the shared full view for Quick hits and deals */
 (function(){
 var U={nse:'https://www.nseindia.com/companies-listing/corporate-filings-announcements',bse:'https://www.bseindia.com/corporates/ann.html',
