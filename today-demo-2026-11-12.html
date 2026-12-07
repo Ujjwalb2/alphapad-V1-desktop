@@ -1277,6 +1277,16 @@ a.bs-past{text-decoration:none}
 .er-hl{font-size:13px!important;white-space:nowrap}
 .edr .sc-list li{padding:7px 0;gap:8px;grid-template-columns:60px minmax(0,1fr)}
 .edr .sc-b b{font-size:13.5px;line-height:1.3}
+/* This month's race in the right panel: name and change on one line, bar underneath */
+.er-race{gap:6px}.er-race .rc-sum{margin:0 0 2px;font:600 13.5px/1.4 var(--font-sans)}
+.er-race .rc-rows{list-style:none;margin:0;padding:0}
+.er-race .rc-row{grid-template-columns:14px minmax(0,1fr) auto;grid-template-areas:"k n b" ". t t";column-gap:8px;row-gap:6px;padding:8px 0}
+.er-race .rc-k{grid-area:k}.er-race .rc-n{grid-area:n;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:0 6px;font:500 13.5px/1.3 var(--font-sans)}
+.er-race .rc-n small{font:400 11.5px/1.3 var(--font-sans)}.er-race .rc-row b{grid-area:b;font-size:13.5px}.er-race .rc-t{grid-area:t;height:8px}
+.er-note{margin:2px 0 0;font:var(--type-caption);color:var(--text-tertiary)}
+/* when the right panel is on screen the race lives there, so Markets does not repeat it */
+@media (min-width:1340px){html.v1sb:not(.v1sb-open) body.brief .wrap .mk-race{display:none}}
+@media (min-width:1440px){html.v1sb.v1sb-open body.brief .wrap .mk-race{display:none}}
 .sk-card{gap:10px;padding:12px 16px}.sk-card .er-h{margin-bottom:0}
 .sk-n{font:var(--type-caption);color:var(--text-secondary);white-space:nowrap}.sk-n b{font:600 15px/1 var(--font-sans);color:var(--text-primary);font-variant-numeric:tabular-nums}
 .sk-p{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
@@ -1422,11 +1432,17 @@ body.dock-rail .edr{bottom:24px}
   </div>
 </nav>
 
-<aside class="edrail edr" aria-label="Your streak">
+<aside class="edrail edr" aria-label="Your streak and this month's race">
   <div class="er-card sk-card">
     <div class="er-h"><span class="eyebrow">Your streak</span><span class="sk-n"><span aria-hidden="true">🔥</span> <b>6</b> days</span></div>
     <div class="sk-p"><span class="sk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="sk-l">0 of 3 ideas</span></div>
     <button type="button" class="sk-go" data-go="learn">Finish today's 3 ideas →</button>
+  </div>
+  <div class="er-card er-race" role="group" aria-label="This month's race, change from the 9 Oct close to the 11 Nov close">
+    <div class="er-h"><span class="eyebrow">This month's race</span><span class="er-src">9 Oct – 11 Nov</span></div>
+    <p class="rc-sum">Shares won the month. Silver lost the most.</p>
+    <ol class="rc-rows"><li class="rc-row rc-up"><span class="rc-k">1</span><span class="rc-n">Nifty 50<small>NSE</small></span><b>+12.1%</b><span class="rc-t" aria-hidden="true"><span class="rc-l"></span><span class="rc-r"><i style="width:66%"></i></span></span></li><li class="rc-row rc-dn"><span class="rc-k">2</span><span class="rc-n">Crude oil<small>MCX Nov</small></span><b>−7.3%</b><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:40%"></i></span><span class="rc-r"></span></span></li><li class="rc-row rc-dn"><span class="rc-k">3</span><span class="rc-n">Gold<small>MCX Dec</small></span><b>−7.8%</b><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:43%"></i></span><span class="rc-r"></span></span></li><li class="rc-row rc-dn"><span class="rc-k">4</span><span class="rc-n">Silver<small>MCX Dec</small></span><b>−18.3%</b><span class="rc-t" aria-hidden="true"><span class="rc-l"><i style="width:100%"></i></span><span class="rc-r"></span></span></li></ol>
+    <p class="er-note">Close to close. Nifty from NSE Indices; gold and silver (Dec) and crude (Nov) futures from the MCX bhavcopy.</p>
   </div>
 </aside>
 
@@ -2719,6 +2735,7 @@ if(da)da.addEventListener('click',function(){var x=(typeof DEALS!=='undefined'&&
 <style>
 .pr-mast{display:none}
 @media print{
+.wrap .mk-race{display:block!important}
 @page{size:A4;margin:12mm 11mm 14mm;
   @bottom-left{content:"AlphaPad · The Daily Brief · Edition 144 · Thu 12 Nov 2026";font:500 8pt Inter,sans-serif;color:#63758F}
   @bottom-right{content:"Page " counter(page) " of " counter(pages);font:500 8pt Inter,sans-serif;color:#63758F}}
