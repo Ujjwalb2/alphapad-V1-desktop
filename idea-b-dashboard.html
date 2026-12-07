@@ -1891,7 +1891,7 @@ addEventListener('DOMContentLoaded',function(){
 /* Top bar: every page and tool in the ⋮ menu, plus a Backtesting button next to Baskets */
 addEventListener('DOMContentLoaded',function(){
   var BT='https://ujjwalb2.github.io/tradin-simulator/replay/',here=location.pathname.split('/').pop()||'idea-b.html';
-  var G=[['Your day',[['idea-b.html','\u2600\uFE0F','Today','Good morning, brief and streak'],['idea-b-dashboard.html','\u25A6','Dashboard','Your cards and screens'],['idea-b-journal.html','\uD83D\uDCD3','Trade journal','P&L, plan score, day reviews'],['#rewards','\uD83C\uDF81','Rewards','Free days, badges and season'],['today-demo-2026-11-12.html#brief','\uD83D\uDCF0','Today\u2019s full brief','Read or listen, 4:12']]],
+  var G=[['Your day',[['idea-b.html','\u2600\uFE0F','Today','Good morning, brief and streak'],['idea-b-dashboard.html','\u25A6','Dashboard','Your cards and screens'],['idea-b-journal.html','\uD83D\uDCD3','Trade journal','P&L, plan score, day reviews'],['#rewards','\uD83C\uDF81','Rewards','Free days, badges and season'],['today-demo-2026-11-12.html#brief','\uD83D\uDCF0','Today\u2019s full brief','Read or listen, 4:23']]],
     ['Trade',[['https://dev.alphapad.in/dashboard','\uD83C\uDFAF','Trade calls','Active calls from the desk'],['https://dev.alphapad.in/screener','\uD83D\uDD0D','Screener','Scan Nifty 500 stocks'],['https://dev.alphapad.in/option-studio','\uD83D\uDCC8','Option Studio','Option chain and strategies'],['https://dev.alphapad.in/baskets','\uD83E\uDDFA','Baskets','Ready-made stock baskets'],[BT,'\u23EA','Backtesting','Replay the market and test a strategy']]],
     ['Learn',[['https://dev.alphapad.in/lms','\uD83C\uDF93','LMS','Courses and lessons']]]];
   var m=document.getElementById('apMenu');if(m){var theme=document.getElementById('themeBtn');
@@ -2027,7 +2027,7 @@ html.v1sb-open body{padding-left:232px!important}html.v1sb-open .dock{left:232px
       <h1>Thursday, 12 November</h1>
       <div class="asof"><span class="asof-pill"><i></i>Yesterday's market · Wednesday 11 Nov close</span></div>
       <p class="dayline">Markets bounced back after the Diwali break as foreign investors returned in size and banks led the way.</p>
-      <div class="home-cta"><a class="btn primary read-cta" href="today-demo-2026-11-12.html#brief">Read today's full brief →</a><button class="btn ghost listen-cta" id="listenBtn">▶ Listen · 4:12</button></div><div class="toc"><div class="toc-h"><span class="eyebrow">In today's brief</span><span>5 stories · tap one to hear it</span></div><ol id="toc"></ol></div>
+      <div class="home-cta"><a class="btn primary read-cta" href="today-demo-2026-11-12.html#brief">Read today's full brief →</a><button class="btn ghost listen-cta" id="listenBtn">▶ Listen · 4:23</button></div><div class="toc"><div class="toc-h"><span class="eyebrow">In today's brief</span><span>5 stories · tap one to hear it</span></div><ol id="toc"></ol></div>
       <div class="hero-row">
         <a class="mood-mini" href="today-demo-2026-11-12.html#markets" aria-label="Market mood: Optimistic, demo score 62 out of 100">
           <div class="head" style="margin:0"><span class="eyebrow">Market mood</span><span class="src">VIX rising, so not greedy</span></div>
@@ -2141,7 +2141,7 @@ html.v1sb-open body{padding-left:232px!important}html.v1sb-open .dock{left:232px
   <div class="wrap">
     <button class="play" id="playBtn" aria-label="Play today's brief">▶</button>
     <div style="min-width:0">
-      <div class="p-title" id="pTitle">Today's brief · 4:12</div>
+      <div class="p-title" id="pTitle">Today's brief · 4:23</div>
       <div class="p-sub" id="pSub">7 chapters · keeps playing on every tab</div>
       <div class="chapters" id="chapters"></div>
     </div>
@@ -2505,9 +2505,9 @@ const CH=[{t:'Market in 30 seconds',start:0.0},{t:'Foreign investors are back',s
 $('#chapters').innerHTML=CH.map((c,i)=>`<button aria-label="Chapter ${i+1}: ${c.t}"></button>`).join('');
 let ch=-1,playing=false,sp=0;const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function showChapter(i){if(i===ch)return;ch=i;[...$('#chapters').children].forEach((b,j)=>b.className=j<i?'done':j===i?'now':'');$('#pSub').textContent=CH[i].t}
-function play(on){playing=on;$('#playBtn').textContent=on?'❚❚':'▶';$('#listenBtn').textContent=on?'❚❚ Pause':'▶ Listen · 4:12';if(on){if(ch<0)showChapter(0);AUD.play()}else AUD.pause()}
+function play(on){playing=on;$('#playBtn').textContent=on?'❚❚':'▶';$('#listenBtn').textContent=on?'❚❚ Pause':'▶ Listen · 4:23';if(on){if(ch<0)showChapter(0);AUD.play()}else AUD.pause()}
 AUD.addEventListener('timeupdate',()=>{const t=AUD.currentTime;let i=0;CH.forEach((c,j)=>{if(t>=c.start)i=j});showChapter(i);
-  $('#pTitle').textContent=`Chapter ${i+1} of ${CH.length} · ${mmss(t)} / ${mmss(AUD.duration||252)}`});
+  $('#pTitle').textContent=`Chapter ${i+1} of ${CH.length} · ${mmss(t)} / ${mmss(AUD.duration||263)}`});
 AUD.addEventListener('ended',()=>play(false));
 $('#playBtn').onclick=()=>play(!playing);$('#listenBtn').onclick=()=>play(!playing);
 $('#chapters').onclick=e=>{const i=[...$('#chapters').children].indexOf(e.target);if(i>=0){AUD.currentTime=CH[i].start+.05;ch=-1;showChapter(i);play(true)}};
