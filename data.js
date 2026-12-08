@@ -58,7 +58,7 @@ var AP = {
       why: 'Big foreign buying usually supports the large banks and index heavyweights they own the most.',
       src: 'nse_fiidii' },
     { tag: 'Futures', h: 'FIIs closed about 70% of their bets against the Nifty', fig: '2.4 lakh → 70,000',
-      hap: 'Foreign funds held about 2.4 lakh net short Nifty futures contracts on 30 Oct. By Wednesday that was about 70,000.',
+      hap: 'Foreign funds held about 2.4 lakh net short index futures contracts on 30 Oct. By Wednesday that was about 70,000.',
       why: 'When short sellers buy back, that buying itself lifts prices. This is called short covering.',
       src: 'nse_poi' },
     { tag: 'Indices', h: 'Banks led: Nifty Bank up 1.76%, PSU banks up 2.94%', fig: '+1.76%',
@@ -120,7 +120,7 @@ var AP = {
 
   learn: [
     { kind: 'Term of the day', t: 'Short covering', one: 'When traders who bet on a fall buy back to close those bets, that buying itself pushes prices up.',
-      eg: 'FIIs cut their net short Nifty futures from about 2.4 lakh contracts to about 70,000.', src: ['nse_poi', 'sebi_edu'] },
+      eg: 'FIIs cut their net short index futures from about 2.4 lakh contracts to about 70,000.', src: ['nse_poi', 'sebi_edu'] },
     { kind: 'Relation of the day', t: 'India VIX up with the market', one: 'India VIX measures how big the swings traders expect over the next 30 days. It usually falls when markets rise.',
       eg: 'On Wednesday both rose: Nifty +0.84%, India VIX +0.77% to 17.56. Traders still expect bigger moves ahead.', src: ['nse_vix', 'sebi_edu'] },
     { kind: 'Learning of the day', t: 'Broad rallies beat narrow ones', one: 'When smaller companies rise more than the big index, buying is spread widely, not just in a few heavyweights.',

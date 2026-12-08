@@ -254,7 +254,7 @@
     return pageHead('Today’s brief', 'Edition ' + AP.edition.no + ' · ' + AP.edition.day, '#today') + briefCard(true) + storiesHTML(true) +
       '<section class="card"><div class="hd"><h2>Institutional activity</h2></div><div class="kv">' +
       kv('FIIs, cash', '+₹' + num(AP.flows.fii) + ' cr', 'up') + kv('DIIs, cash', '−₹' + num(-AP.flows.dii) + ' cr', 'dn') + kv('FIIs, November so far', '+₹' + num(AP.flows.mtdFii) + ' cr', 'up') + kv('DIIs, November so far', '−₹' + num(-AP.flows.mtdDii) + ' cr', 'dn') +
-      kv('FII net short, Nifty futures', AP.shorts.from + ' → ' + AP.shorts.to + ' contracts', '') + '</div><p class="srcline">' + srcs(['nse_fiidii', 'nse_poi']) + '</p></section>' + hitsHTML() + dayHTML() + disclaimer;
+      kv('FII net short, index futures', AP.shorts.from + ' → ' + AP.shorts.to + ' contracts', '') + '</div><p class="srcline">' + srcs(['nse_fiidii', 'nse_poi']) + '</p></section>' + hitsHTML() + dayHTML() + disclaimer;
   }
   function kv(k, v, t) { return '<div><small>' + esc(k) + '</small><b class="' + (t || '') + '">' + esc(v) + '</b></div>'; }
   function pageHead(t, s, back) { return '<header class="ph-h">' + (back ? '<a class="bk" href="' + back + '" aria-label="Back">‹</a>' : '') + '<div><h1>' + esc(t) + '</h1>' + (s ? '<p class="muted">' + esc(s) + '</p>' : '') + '</div></header>'; }
@@ -300,7 +300,7 @@
       '<section class="card"><div class="hd"><h2>Institutional activity</h2></div><div class="kv">' + kv('FIIs, cash', '+₹' + num(AP.flows.fii) + ' cr', 'up') + kv('DIIs, cash', '−₹' + num(-AP.flows.dii) + ' cr', 'dn') + kv('Net', '+₹' + num(AP.flows.net) + ' cr', 'up') + kv('FIIs, November so far', '+₹' + num(AP.flows.mtdFii) + ' cr', 'up') + '</div><p class="srcline">' + src('nse_fiidii') + '</p></section>';
     if (sub === 'fo') h += '<section class="card"><div class="hd"><h2>Nifty F&O levels</h2><span class="sp"></span>' + chip('Expiry ' + AP.fo.expiry) + '</div><div class="lv">' + AP.fo.levels.map(function (l) { return '<div><small>' + l[0] + '</small><b>' + l[1] + '</b><span class="muted">' + esc(l[2]) + '</span></div>'; }).join('') + '</div>' +
       '<figure class="oi">' + AP.foSvg + '<figcaption class="muted">Nifty open interest by strike, ' + AP.fo.expiry + ' expiry. Puts in teal, calls in grey.</figcaption></figure>' +
-      '<div class="kv">' + kv('Put-call ratio, all expiries', AP.fo.pcr.toFixed(2) + ' (was ' + AP.fo.pcrPrev + ' on Mon)', '') + kv('FII net short, Nifty futures', AP.shorts.from + ' → ' + AP.shorts.to, '') + '</div>' +
+      '<div class="kv">' + kv('Put-call ratio, all expiries', AP.fo.pcr.toFixed(2) + ' (was ' + AP.fo.pcrPrev + ' on Mon)', '') + kv('FII net short, index futures', AP.shorts.from + ' → ' + AP.shorts.to, '') + '</div>' +
       '<p class="srcline">' + srcs(['nse_fobhav', 'nse_poi']) + '</p><p class="fine">Levels are where open interest is largest, not predictions.</p></section>';
     if (sub === 'filings') h += '<p class="muted pad">Latest company filings to the exchange, ' + AP.filingsDate + '. Tap one to open the original filing.</p>' + AP.filings.map(function (g) {
       return '<section class="card"><div class="hd"><h2>' + esc(g.g) + '</h2><span class="sp"></span>' + chip(g.items.length) + '</div><ul class="fil">' + g.items.map(function (i) {
