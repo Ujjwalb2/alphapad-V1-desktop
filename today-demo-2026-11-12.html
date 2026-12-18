@@ -2114,7 +2114,7 @@ function renderStreak(){const {cur,best}=counts(),n=LRN.size,done=doneToday();
   // heatmap: one column per week, Mon–Fri rows
   const cols=[];h.forEach(x=>{const w=Math.floor((weekStart(x.d)-weekStart(START))/6048e5);(cols[w]=cols[w]||Array(5).fill(null))[x.d.getDay()-1]=x});
   $('#stkHm').innerHTML=cols.map(c=>`<div class="hm-col">${c.map(x=>!x?'<i class="future"></i>':`<i class="${x.st==='read today'?'read today':x.st}" title="${fmt(x.d)}: ${x.st==='hol'?'market holiday':x.st==='miss'?'missed':x.st==='today'?'today, not finished yet':'learned'}"></i>`).join('')}</div>`).join('');
-  const MS=[[7,'Week regular'],[30,'Month regular'],[100,'Market habit'],[250,'Market veteran']],next=MS.find(m=>m[0]>cur)||MS.at(-1);
+  const MS=[[5,'Week regular'],[30,'Month regular'],[100,'Market habit'],[250,'Market veteran']],next=MS.find(m=>m[0]>cur)||MS.at(-1);
   $('#stkMs').innerHTML=MS.map(([d,nm])=>`<div class="${best>=d?'got-it':''}"><b>${d} days</b>${nm}${best>=d?' ✓':''}</div>`).join('');
   $('#stkMsBar').style.width=Math.min(100,cur/next[0]*100)+'%';$('#stkMsTxt').textContent=cur>=next[0]?`${next[1]} reached`:`${next[0]-cur} more market day${next[0]-cur===1?'':'s'} to "${next[1]}"`}
 let toastT=null;function toast(t,sub){const el=$('#toast');el.innerHTML=`${t}${sub?`<small>${sub}</small>`:''}`;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,4500)}
@@ -2224,7 +2224,7 @@ var MILES=[[10,'Warm-up','+1 free day'],[20,'Steady','+1 free day'],[35,'Habit f
 /* id, icon, name, how to earn, progress() -> [have, need], free days it adds */
 var BADGES=[
   ['start','🌱','Getting started','Finish 3 market mornings',function(){return [totalDays(),3]},0],
-  ['week','📅','Week regular','Reach a 7-day streak',function(){return [longest(),7]},0],
+  ['week','📅','Week regular','Reach a 5-day streak (a full market week)',function(){return [longest(),5]},0],
   ['habit','🧠','Habit formed','Finish 21 market mornings',function(){return [totalDays(),21]},0],
   ['comeback','💪','Comeback','Come back after a break and finish 5 mornings in a row',function(){return [streakNow(),5]},0],
   ['review','📝','Reviewer','Review every trade for a whole week',function(){return [1,1]},0],
@@ -2443,17 +2443,19 @@ function shareSheet(kind,id){SH.kind=kind;SH.id=id||null;
     pn.addEventListener('input',function(e){var id=e.target.id;
       if(id==='shTake'){store.set(sdTakeKey(),e.target.value);var cp=$('#shCap');if(cp&&cp.value===SH.cap){SH.cap=shCaption();cp.value=SH.cap}else SH.cap=shCaption();clearTimeout(SH.t);SH.t=setTimeout(shRender,250);return}
       if(id!=='shName')return;store.set('ap-share-name',e.target.value.trim()||'Trader');clearTimeout(SH.t);SH.t=setTimeout(shRender,250)})})}
-function shCaption(){var tag='\n\n#TradingHabits';
+/* One hashtag per badge and per card, as in the Badges sheet. Journal badges aren't in the sheet, so they keep #TradingHabits. */
+var SHTAG={start:'FirstMarketMornings',week:'FullMarketWeek',habit:'21MarketMornings',comeback:'MarketComeback',early:'BeforeTheBell',learner:'LearnTheMarket',fifty:'50MarketMornings',hund:'100MarketMornings'};
+function shCaption(){
   if(SH.kind==='badge'){var b=BADGES.filter(function(x){return x[0]===SH.id})[0]||BADGES[0];
-    return 'Just earned the '+b[2]+' badge on AlphaPad '+b[1]+'\nBuilding the habit, one market morning at a time.'+tag}
+    return 'Just earned the '+b[2]+' badge on AlphaPad '+b[1]+'\nBuilding the habit, one market morning at a time.\n\n#'+(SHTAG[b[0]]||'TradingHabits')}
   if(SH.kind==='score'){var mo=(tab==='journal'&&jMonth)?jMonth:MONTHS().slice(-1)[0],tr=ALL.filter(function(t){return t.d.slice(0,7)===mo}),sc=tr.length?stats(tr).score:0;
-    return 'My trading score for '+mname(mo)+': '+sc.toFixed(1)+' out of 5 🎯\n'+tr.length+' trades checked against my 5 plan rules. Discipline over hype.'+tag.replace('#TradingHabits','#TradingDiscipline')}
+    return 'My trading score for '+mname(mo)+': '+sc.toFixed(1)+' out of 5 🎯\n'+tr.length+' trades checked against my 5 plan rules. Discipline over hype.\n\n#TradingDiscipline'}
   if(SH.kind==='sd'){var S=D.sotd,tk=(sdTake()||'').trim()||sdTakeDef();
     return 'Stock of the day on AlphaPad: '+S.s+' ('+S.name+') 📈\nMy take: '+tk+'\n\nA learning note, not a recommendation.\n#StockMarket #LearnToTrade'}
   if(SH.kind==='learn'){var L2=lrnStats(),hs=LEARN.filter(function(x){return learned().indexOf(x.id)>=0}).map(function(x){return x.h});
-    return 'Learned '+L2.today+' market idea'+(L2.today===1?'':'s')+' today on AlphaPad 📚\n'+hs.join(' · ')+'\n'+L2.ideas+' ideas this season, one market morning at a time.'+tag}
+    return 'Learned '+L2.today+' market idea'+(L2.today===1?'':'s')+' today on AlphaPad 📚\n'+hs.join(' · ')+'\n'+L2.ideas+' ideas this season, one market morning at a time.\n\n#TodaysMarketLesson'}
   var st=streakNow(),bg=BADGES.filter(bGot).length,ti=TIERS[tierOf(seasonScore())][1];
-  return st+'-day streak, '+ti+' tier and '+bg+' badge'+(bg===1?'':'s')+' on AlphaPad 🔥\nShowing up for the market every morning.'+tag}
+  return st+'-day streak, '+ti+' tier and '+bg+' badge'+(bg===1?'':'s')+' on AlphaPad 🔥\nShowing up for the market every morning.\n\n#MyMarketStreak'}
 function shCopy(txt,msg){var ok=function(){if(msg!==false)toast(msg||'Caption copied')};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt).then(ok,function(){shCopyOld(txt);ok()})}catch(e){}shCopyOld(txt);ok()}
 function shCopyOld(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}

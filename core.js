@@ -55,7 +55,7 @@
   var rank = function () { var v = season(); return AP.board.filter(function (x) { return x[1] > v; }).length + 1; };
   var BADGES = [
     ['start', '🌱', 'Getting started', 'Finish 3 mornings', function () { return [Math.min(3, HIST.mornings), 3]; }, 0],
-    ['week', '🔥', 'Week regular', 'Keep a 7-day streak', function () { return [Math.min(7, streak()), 7]; }, 1],
+    ['week', '🔥', 'Week regular', 'Keep a 5-day streak (a full market week)', function () { return [Math.min(5, streak()), 5]; }, 1],
     ['habit', '🏅', 'Habit formed', 'Keep a 21-day streak', function () { return [Math.min(21, streak()), 21]; }, 2],
     ['learner', '📘', 'Learner', 'Learn 30 ideas', function () { return [Math.min(30, HIST.ideas + learned().length), 30]; }, 1],
     ['reviewer', '📝', 'Reviewer', 'Review 5 trades', function () { return [Math.min(5, HIST.reviews + reviewCount()), 5]; }, 1],
