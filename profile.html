@@ -190,10 +190,14 @@ var u=get('apv1-user')||{},p=get('apv1-profile')||{},nm=u.name||'Trader';
 var EXP={new:'Just starting',some:'1 to 3 years',pro:'More than 3 years'},WHAT={fo:'Options and futures',swing:'Stocks for days or weeks',long:'Long-term investing',explore:'Not sure yet'};
 var GOALS={brief:'Listen to the brief',calls:'Check today’s calls',journal:'Review today’s trades',learn:'Learn 3 ideas',watch:'Check the market'};
 function theme(){try{return localStorage.getItem('today-theme')||'dark'}catch(e){return 'dark'}}
+/* same rule as the brief and the rewards panel: today counts once Done for today is tapped or all 3 ideas are learned */
+function dn(){return (get('ap-day-done-2026-11-12')||(get('sp-learn-2026-11-12')||[]).length>=3)?1:0}
+window.addEventListener('storage',function(e){if(/^(ap-day-done|sp-learn)-/.test(e.key||''))render()});
+window.addEventListener('pageshow',function(e){if(e.persisted)render()});
 function render(){
 document.getElementById('pg').innerHTML=
 '<section class="card pf"><span class="av" aria-hidden="true">'+E(nm.charAt(0).toUpperCase())+'</span><div><span class="eb">Your profile</span><h1>'+E(nm)+'</h1><p>+91 '+E(u.phone||'')+'</p></div><span class="sp" style="flex:1"></span><button type="button" class="btn" data-share="profile">Share my profile</button><a class="btn g" href="#rewards">Streak and rewards</a></section>'+
-'<div class="stats"><a href="#rewards"><b>🔥 6</b><small>Day streak</small></a><a href="#rewards"><b>🏆 23</b><small>Longest streak</small></a><a href="#rewards"><b>☀️ 34</b><small>Market mornings done</small></a><a href="#rewards/badges"><b>🏅 Badges</b><small>See what you have earned</small></a></div>'+
+'<div class="stats"><a href="#rewards"><b>🔥 '+(6+dn())+'</b><small>Day streak</small></a><a href="#rewards"><b>🏆 '+Math.max(23,6+dn())+'</b><small>Longest streak</small></a><a href="#rewards"><b>☀️ '+(34+dn())+'</b><small>Market mornings done</small></a><a href="#rewards/badges"><b>🏅 Badges</b><small>See what you have earned</small></a></div>'+
 '<div class="two"><section class="card"><div class="hd"><h2>Your morning</h2><span class="sp"></span><small>set at sign-up</small></div><div class="rows">'+
   '<div class="row"><span><small>Experience</small><b>'+E(EXP[p.exp]||'–')+'</b></span></div>'+
   '<div class="row"><span><small>Trades most</small><b>'+E(WHAT[p.what]||'–')+'</b></span></div>'+
