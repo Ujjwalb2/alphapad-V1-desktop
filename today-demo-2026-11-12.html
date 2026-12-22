@@ -169,6 +169,9 @@ button{font-family:var(--font-sans)}
 .futb .kv{display:flex;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border-decorative);font:var(--type-caption);color:var(--text-secondary)}
 .futb .kv b{font:var(--type-data);color:var(--text-primary);font-variant-numeric:tabular-nums}
 .opt-h{align-items:center;margin-bottom:4px}
+.opt-t{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.opt-asof.live{background:var(--fin-positive-soft);border-color:rgba(0,201,154,.35)}.opt-asof.live i{background:var(--teal)}
+.opt-note{margin-top:6px}
 .pcr-l{font:var(--type-caption);color:var(--text-tertiary)}
 .pcrb-b{display:grid;grid-template-columns:minmax(0,160px) 1fr;gap:20px;align-items:center}
 .pcrb .cb-g .pcr-g{max-width:160px}.pcrb .cb-g .pcr-z{font-size:10px}
@@ -1515,7 +1518,7 @@ body.dock-rail .edr{bottom:24px}
   </div>
   <div class="grid g3 mk-inst">
     <div class="card inst span3">
-      <div class="head" style="margin:0 0 10px"><span class="eyebrow">Institutional activity · Wed 11 Nov</span><span class="src">NSE, BSE · cash ₹ cr provisional · F&amp;O participant OI, options bhavcopy</span></div>
+      <div class="head" style="margin:0 0 10px"><span class="eyebrow">Institutional activity · Wed 11 Nov</span><span class="src">NSE, BSE · cash ₹ cr provisional · F&amp;O participant OI · option chain live in market hours</span></div>
       <div class="inst-grid">
         <div class="flows">
           <table class="fl-tbl" aria-label="Cash market buying and selling by institutions, rupees crore">
@@ -1533,7 +1536,7 @@ body.dock-rail .edr{bottom:24px}
           </div>
         </div>
         <div class="ipanel opt">
-          <div class="tw-h opt-h"><span class="eyebrow">Options</span><span class="seg mp-seg" role="group" aria-label="Options data for"><button type="button" aria-pressed="true" data-mp="n">Nifty</button><button type="button" aria-pressed="false" data-mp="s">Sensex</button></span></div>
+          <div class="tw-h opt-h"><span class="opt-t"><span class="eyebrow">Options</span><span class="tk-asof opt-asof" id="optAsof" title="Put-call ratio and max pain update live in market hours"><i></i><span>Wed 11 Nov close</span></span></span><span class="seg mp-seg" role="group" aria-label="Options data for"><button type="button" aria-pressed="true" data-mp="n">Nifty</button><button type="button" aria-pressed="false" data-mp="s">Sensex</button></span></div>
           <div class="pcrb"><div class="pcrb-b"><div class="cb-g"><svg class="pcr-g pcr-svg" viewBox="0 0 200 118" role="img" aria-label="Put-call ratio 0.98 on a scale from 0.5 to 1.5; 1.0 is balanced">
             <path d="M26.0 96.0 A74 74 0 0 1 66.4 30.1" stroke="var(--slate-500)"/>
             <path d="M70.6 28.1 A74 74 0 0 1 129.4 28.1" stroke="var(--border-control)" opacity=".45"/>
@@ -1549,6 +1552,7 @@ body.dock-rail .edr{bottom:24px}
             <div class="mp-ch" role="img"></div>
             <div class="mp-lg"><span><i class="p"></i>Put OI</span><span><i class="c"></i>Call OI</span><span class="mp-x">Expiry Tue 17 Nov</span></div>
           </div>
+          <div class="src opt-note">Live from 9:15 am to 3:30 pm, refreshed every 1–3 minutes. Outside market hours: the last close.</div>
         </div>
       </div>
     </div>
@@ -2581,7 +2585,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.fp-sched'))
 /* the front page grew after the first jump, so jump to a linked section again */
 var h=location.hash.slice(1);if(h&&h!=='brief'&&(TABS.indexOf(h)>=0||h==='ipos'||h==='ipo'||h==='archive'))show(h,true);
 })();</script>
-<script>/* Max pain: open interest by strike, from the exchange options bhavcopy */
+<script>/* Put-call ratio and max pain: live from the option chain in market hours (9:15 am to 3:30 pm), the last close outside them */
 (function(){
 var MP={
  n:{name:'Nifty',exp:'Expiry Tue 17 Nov',close:25255.05,k0:24800,pcr:0.98,prev:'was 1.15 Mon',psrc:'Nifty options · NSE',
@@ -2628,6 +2632,21 @@ inst.querySelectorAll('[data-mp]').forEach(function(b){b.addEventListener('click
 pcr();
 if(window.ResizeObserver)new ResizeObserver(draw).observe(ch);else addEventListener('resize',draw);
 draw();
+/* LIVE: production GET /api/options (our backend reads the option chain) returns {n:{pcr,prev,close,k0,p,c}, s:{...}};
+   polled every 2 minutes while the market is open, so the gauge, max pain and OI chart refresh together.
+   Demo: no backend here, so the panel holds Wednesday's close and says so. */
+var OPT={poll:120000,mode:'demo',endpoint:null},asof=document.getElementById('optAsof'); // production: endpoint:'/api/options'
+function optIST(){var n=new Date(),t=new Date(n.getTime()+(n.getTimezoneOffset()+330)*60000),m=t.getHours()*60+t.getMinutes(),d=t.getDay();
+ return {t:t,open:d>0&&d<6&&m>=555&&m<930}}
+function optStatus(){if(!asof)return;var sp=asof.querySelector('span');
+ if(OPT.mode!=='live'){asof.classList.remove('live');sp.textContent='Wed 11 Nov close';return}
+ var x=optIST(),hm=String(x.t.getHours()).padStart(2,'0')+':'+String(x.t.getMinutes()).padStart(2,'0');
+ asof.classList.toggle('live',x.open);sp.textContent=x.open?'Live · '+hm+' IST':'Market closed · last close'}
+function optPoll(){if(!OPT.endpoint){OPT.mode='demo';return Promise.resolve()}
+ return fetch(OPT.endpoint,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){OPT.mode='live';
+  ['n','s'].forEach(function(k){if(j[k])Object.assign(MP[k],j[k])});draw();pcr();optStatus()}).catch(function(){OPT.mode='demo';optStatus()})}
+optStatus();
+optPoll().then(function(){if(OPT.mode==='live'){setInterval(function(){if(optIST().open)optPoll()},OPT.poll);setInterval(optStatus,30000)}});
 })();</script>
 <script>/* Filter chips for Quick hits and Bulk & block deals */
 (function(){
