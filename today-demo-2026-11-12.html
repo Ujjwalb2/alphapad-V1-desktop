@@ -1885,7 +1885,7 @@ const DEALS={'2026-11-12':{total:'134 bulk · 1 block deal on NSE',rows:[
 const SIDE={buy:['Buy','d-buy'],sell:['Sell','d-sell'],swap:['Block','d-swap'],trade:['Trading','d-trade']};
 function renderDeals(d){const x=DEALS[key(d)];
   $('#dealSrc').textContent=x?`${x.total} · after close`:'';
-  $('#dealList').innerHTML=x?x.rows.map(r=>`<div class="deal ${SIDE[r.side][1]}"><span class="dk">${r.k==='block'?'Block':'Bulk'}</span><div class="what">${r.co}<small>${r.who}</small></div><div class="dv"><b>${r.v}</b><small>${r.q} @ ${r.p}</small></div></div>`).join('')
+  $('#dealList').innerHTML=x?x.rows.map(r=>`<div class="deal ${SIDE[r.side][1]}" data-scr="${r.co}" tabindex="0" role="link"><span class="dk">${r.k==='block'?'Block':'Bulk'}</span><div class="what">${r.co}<small>${r.who}</small></div><div class="dv"><b>${r.v}</b><small>${r.q} @ ${r.p}</small></div></div>`).join('')
     :`<div class="empty">${d>TODAY?'Published after that day\'s close.':'Not loaded in this demo. In production every day fills from NSE\'s bulk and block files.'}</div>`}
 (function(){const ws=weekStart(TODAY);let wsel=new Date(TODAY);
   function strip(){let html='';for(let i=0;i<7;i++){const d=new Date(ws);d.setDate(ws.getDate()+i);const ev=evOn(d);
@@ -1901,7 +1901,7 @@ function renderDeals(d){const x=DEALS[key(d)];
 
 /* ================= MARKETS ================= */
 $('#heat').innerHTML=[['PSU Bank',2.94],['Auto',2.14],['Private Bank',1.14],['FMCG',1.13],['Energy',1.03],['Fin Services',1.02],['Metal',0.96],['Cons. Durables',0.73],['Media',0.69],['Pharma',-0.41],['Realty',-0.42],['IT',-0.53]].map(([n,v])=>{const a=Math.min(1,Math.abs(v)/2.5),st=[.12,.3,.5,.75,1].find(x=>x>=a)||1,bg=v>=0?`rgba(0,201,154,${st})`:`rgba(123,135,153,${st})`;
-  return `<div style="background:${bg};color:${st>=.75?(v>=0?'var(--navy-900)':'var(--white)'):'var(--text-primary)'}">${n}<b>${v>0?'+':'−'}${Math.abs(v).toFixed(2)}%</b></div>`}).join('');
+  return `<div data-scr="the ${n} sector" tabindex="0" role="link" style="background:${bg};color:${st>=.75?(v>=0?'var(--navy-900)':'var(--white)'):'var(--text-primary)'}">${n}<b>${v>0?'+':'−'}${Math.abs(v).toFixed(2)}%</b></div>`}).join('');
 
 /* ================= IPOs ================= */
 const IPO_RANK=p=>/Closes/.test(p.status[1])?0:/^Open ·/.test(p.status[1])?1:/Lists/.test(p.status[1])?2:3;
@@ -2700,19 +2700,19 @@ var U={nse:'https://www.nseindia.com/companies-listing/corporate-filings-announc
   fo:'https://www.nseindia.com/all-reports-derivatives',deals:'https://www.nseindia.com/report-detail/display-bulk-and-block-deals'};
 /* ranked: most important first. Items marked s are sample companies for the demo */
 var QH=[
- {k:'Results',c:'q-info',g:'co',s0:'NSE filing · Wed',h:'Garden Reach Shipbuilders Q2 profit at ₹171.98 crore',f:'+11.8%',fc:'up',u:U.nse},
- {k:'Metals',c:'q-neg',g:'co',s0:'NSE filing · Wed',h:'JSW Steel October crude steel output 25.73 lakh tonnes',f:'+19%',fc:'up',u:U.nse},
- {k:'Results',c:'q-info',g:'co',s0:'BSE filing · Wed',h:'Popular Vehicles Q2 EBITDA at ₹77.7 crore',f:'+56.8%',fc:'up',u:U.bse},
+ {k:'Results',c:'q-info',g:'co',s0:'NSE filing · Wed',co:'Garden Reach Shipbuilders',h:'Garden Reach Shipbuilders Q2 profit at ₹171.98 crore',f:'+11.8%',fc:'up',u:U.nse},
+ {k:'Metals',c:'q-neg',g:'co',s0:'NSE filing · Wed',co:'JSW Steel',h:'JSW Steel October crude steel output 25.73 lakh tonnes',f:'+19%',fc:'up',u:U.nse},
+ {k:'Results',c:'q-info',g:'co',s0:'BSE filing · Wed',co:'Popular Vehicles',h:'Popular Vehicles Q2 EBITDA at ₹77.7 crore',f:'+56.8%',fc:'up',u:U.bse},
  {k:'RBI',c:'q-rbi',g:'rbi',s0:'RBI press release · Wed',h:'Banks must show forex charges and processing times upfront',f:'New',u:U.rbi},
  {k:'Rule change',c:'q-warn',g:'fo',s0:'NSE circular · from 28 Oct',h:'Lot sizes changed for 34 F&amp;O stocks: 27 bigger, 7 smaller',f:'34',u:U.circ},
  {k:'Expiry',c:'q-pos',g:'fo',s0:'BSE · today',h:'Sensex weekly options expire at 3:30 pm',f:'Today',u:U.exp},
- {k:'IPO',c:'q-pos',g:'co',s0:'NSE · bidding day 1',h:'Northwind Logistics IPO subscribed 0.6 times on day 1',f:'0.6x',u:U.ipo,s:1},
- {k:'Results',c:'q-info',g:'co',s0:'NSE filing · Wed',h:'Aster Motors Q2 profit up 9%, reported after market hours',f:'+9%',fc:'up',u:U.nse,s:1},
- {k:'Orders',c:'q-info',g:'co',s0:'NSE filing · Wed',h:'Meridian Cables wins a ₹620 crore power-grid order',f:'₹620 cr',u:U.nse,s:1},
- {k:'F&amp;O ban',c:'q-warn',g:'fo',s0:'NSE · for Thursday',h:'Halden Chemicals enters the F&amp;O ban period; only closing trades allowed',f:'Ban',u:U.fo,s:1},
- {k:'Dividend',c:'q-pos',g:'co',s0:'BSE filing · Wed',h:'Brightpath Finance declares a ₹4 interim dividend; record date 20 Nov',f:'₹4',u:U.bse,s:1},
- {k:'Board meeting',c:'q-info',g:'co',s0:'NSE filing · Wed',h:'Vantage Textiles board to consider a bonus issue on 18 Nov',f:'18 Nov',fc:'qlo',u:U.nse,s:1}];
-function qhRow(x,full){return '<a class="qh '+x.c+'" data-g="'+x.g+'" href="'+x.u+'" target="_blank" rel="noopener" title="Open the source on the exchange or RBI website"><div class="qh-t"><span class="qh-k"><i></i>'+x.k+'</span><span class="qh-s">'+x.s0+'</span></div><div class="qh-h">'+x.h+'</div><span class="qh-f '+(x.fc||'')+'">'+x.f+'</span>'+(full?'<span class="fv-go" aria-hidden="true">↗</span>':'')+'</a>'}
+ {k:'IPO',c:'q-pos',g:'co',s0:'NSE · bidding day 1',co:'Northwind Logistics',h:'Northwind Logistics IPO subscribed 0.6 times on day 1',f:'0.6x',u:U.ipo,s:1},
+ {k:'Results',c:'q-info',g:'co',s0:'NSE filing · Wed',co:'Aster Motors',h:'Aster Motors Q2 profit up 9%, reported after market hours',f:'+9%',fc:'up',u:U.nse,s:1},
+ {k:'Orders',c:'q-info',g:'co',s0:'NSE filing · Wed',co:'Meridian Cables',h:'Meridian Cables wins a ₹620 crore power-grid order',f:'₹620 cr',u:U.nse,s:1},
+ {k:'F&amp;O ban',c:'q-warn',g:'fo',s0:'NSE · for Thursday',co:'Halden Chemicals',h:'Halden Chemicals enters the F&amp;O ban period; only closing trades allowed',f:'Ban',u:U.fo,s:1},
+ {k:'Dividend',c:'q-pos',g:'co',s0:'BSE filing · Wed',co:'Brightpath Finance',h:'Brightpath Finance declares a ₹4 interim dividend; record date 20 Nov',f:'₹4',u:U.bse,s:1},
+ {k:'Board meeting',c:'q-info',g:'co',s0:'NSE filing · Wed',co:'Vantage Textiles',h:'Vantage Textiles board to consider a bonus issue on 18 Nov',f:'18 Nov',fc:'qlo',u:U.nse,s:1}];
+function qhRow(x,full){return '<a class="qh '+x.c+'" data-g="'+x.g+'" href="'+x.u+'" target="_blank" rel="noopener" '+(x.co?'data-scr="'+x.co+'" title="Open '+x.co+' in the screener"':'title="Open the source on the exchange or RBI website"')+'><div class="qh-t"><span class="qh-k"><i></i>'+x.k+'</span><span class="qh-s">'+x.s0+'</span></div><div class="qh-h">'+x.h+'</div><span class="qh-f '+(x.fc||'')+'">'+x.f+'</span>'+(full?'<span class="fv-go" aria-hidden="true">↗</span>':'')+'</a>'}
 var ql=document.getElementById('qhList');if(ql)ql.innerHTML=QH.map(function(x){return qhRow(x)}).join('');
 
 /* the pop-up */
@@ -2757,7 +2757,7 @@ if(da)da.addEventListener('click',function(){var x=(typeof DEALS!=='undefined'&&
     match:function(d,f){return d.side===f},text:function(d){return d.co+' '+d.who},
     render:function(l){var s=l.slice().sort(function(a,b){return c.dir*(cr(a.v)-cr(b.v))});
       return '<table class="fv-tbl"><thead><tr><th>Deal</th><th>Company</th><th class="hide-s">Who</th><th class="r hide-s">Quantity</th><th class="r hide-s">Price</th><th class="r"><button type="button" class="fv-sort" data-sort>Value '+(c.dir<0?'↓':'↑')+'</button></th></tr></thead><tbody>'+
-      s.map(function(d){return '<tr class="d-'+d.side+'"><td><span class="fv-sd s-'+d.side+'"><i></i>'+SD[d.side]+' <small>'+(d.k==='block'?'block':'bulk')+'</small></span></td><td><b>'+d.co+'</b></td><td class="hide-s">'+d.who+'</td><td class="r hide-s">'+d.q+'</td><td class="r hide-s">'+d.p+'</td><td class="r"><b>'+d.v+'</b></td></tr>'}).join('')+'</tbody></table>'},
+      s.map(function(d){return '<tr class="d-'+d.side+'" data-scr="'+d.co+'" tabindex="0" role="link"><td><span class="fv-sd s-'+d.side+'"><i></i>'+SD[d.side]+' <small>'+(d.k==='block'?'block':'bulk')+'</small></span></td><td><b>'+d.co+'</b></td><td class="hide-s">'+d.who+'</td><td class="r hide-s">'+d.q+'</td><td class="r hide-s">'+d.p+'</td><td class="r"><b>'+d.v+'</b></td></tr>'}).join('')+'</tbody></table>'},
     foot:'This demo has '+x.rows.length+' sample deals; live, every deal from NSE’s bulk and block deal files is listed (published after 5 pm). Same-day means one firm bought and sold the same day: trading, not a stake change. <a href="'+U.deals+'" target="_blank" rel="noopener">NSE bulk and block deals ↗</a>'};
   open(c,r&&r.sel)});
 })();</script>
@@ -2804,5 +2804,35 @@ a{color:inherit;text-decoration:none}
 addEventListener('beforeprint',function(){was=R.getAttribute('data-theme');R.setAttribute('data-theme','light')});
 addEventListener('afterprint',function(){if(was===null)R.removeAttribute('data-theme');else R.setAttribute('data-theme',was)})})();</script>
 <script>/* race rows: both closes on hover, focus or tap */(function(){var tip=document.createElement("div");tip.className="rc-tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);var cur=null;function show(r){cur=r;tip.innerHTML="<b></b><span></span>";tip.firstChild.textContent=r.dataset.tipH;tip.lastChild.textContent=r.dataset.tip;tip.classList.add("on");var b=r.getBoundingClientRect(),w=tip.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2));tip.style.left=x+"px";tip.style.top=Math.max(tip.offsetHeight+8,b.top-6)+"px"}function hide(){cur=null;tip.classList.remove("on")}document.addEventListener("pointerover",function(e){var r=e.target.closest&&e.target.closest(".rc-row[data-tip]");if(r){if(r!==cur)show(r)}else if(cur&&e.pointerType==="mouse")hide()});document.addEventListener("focusin",function(e){var r=e.target.closest&&e.target.closest(".rc-row[data-tip]");r?show(r):hide()});document.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest(".rc-row[data-tip]");if(r)show(r);else if(cur)hide()});addEventListener("scroll",hide,{passive:true,capture:true});addEventListener("resize",hide)})();</script>
+<style>/*screener-pop*/
+[data-scr]{cursor:pointer}
+.mv-row[data-scr]:hover .nm,.deal[data-scr]:hover .what,.fv-tbl tr[data-scr]:hover b{text-decoration:underline;text-underline-offset:3px}
+#heat [data-scr]:hover{outline:2px solid var(--action-primary);outline-offset:-2px}
+.card.movers .eyebrow[data-scr]:hover{color:var(--text-primary)}
+.scr-pop{position:fixed;left:50%;bottom:80px;z-index:10000;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:12px;background:var(--surface-elevated);border:1px solid var(--border-glass);color:var(--text-secondary);font:var(--type-body-md);box-shadow:0 12px 32px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,8px);transition:opacity .18s,transform .18s;pointer-events:none}
+.scr-pop.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.scr-pop b{color:var(--text-primary);font-weight:600}
+.scr-pop .sp{width:14px;height:14px;flex:none;border:2px solid var(--border-decorative);border-top-color:var(--teal);border-radius:50%;animation:scrspin .8s linear infinite}
+.scr-pop button{background:none;border:0;padding:4px 6px;border-radius:6px;color:var(--text-tertiary);font:var(--type-caption);cursor:pointer}
+.scr-pop button:hover{color:var(--text-primary);background:var(--surface-hover)}
+@keyframes scrspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.scr-pop .sp{animation:none}.scr-pop{transition:none}}
+</style>
+<script>/*screener-pop: FR-21 and FR-22. Live, each item opens its own page in the screener.*/
+(function(){var SCR='https://dev.alphapad.in/screener',LIVE=false,DELAY=1400,pop,tm;/* LIVE=false: dev.alphapad.in/screener returns 404 today, so the demo shows the pop-up and stays here. Set LIVE=true once the screener is up. */
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function tag(){document.querySelectorAll('.mv-row').forEach(function(r){var n=r.querySelector('.nm');if(n&&!r.hasAttribute('data-scr')){r.setAttribute('data-scr',n.textContent.trim());r.tabIndex=0;r.setAttribute('role','link')}});
+  var h=document.querySelector('.card.movers .head .eyebrow');if(h&&!h.hasAttribute('data-scr')){h.setAttribute('data-scr','the Nifty 100 list');h.tabIndex=0;h.setAttribute('role','link')}}
+function cancel(){clearTimeout(tm);if(pop)pop.classList.remove('on')}
+function show(name){if(!pop){pop=document.createElement('div');pop.className='scr-pop';pop.setAttribute('role','status');pop.setAttribute('aria-live','polite');document.body.appendChild(pop)}
+  clearTimeout(tm);pop.innerHTML='<i class="sp" aria-hidden="true"></i><span>Opening <b>'+esc(name)+'</b> in the screener</span><button type="button">Cancel</button>';
+  pop.querySelector('button').addEventListener('click',cancel);
+  void pop.offsetWidth;pop.classList.add('on');
+  tm=setTimeout(function(){if(LIVE){location.href=SCR;return}pop.innerHTML='<span>Demo only: in the app, the screener opens here.</span><button type="button">OK</button>';pop.querySelector('button').addEventListener('click',cancel);tm=setTimeout(cancel,3200)},DELAY)}
+function hit(e){var t=e.target.closest&&e.target.closest('[data-scr]');if(!t||(pop&&pop.contains(e.target)))return null;return t}
+document.addEventListener('click',function(e){var t=hit(e);if(!t)return;e.preventDefault();e.stopPropagation();show(t.getAttribute('data-scr'))},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop&&pop.classList.contains('on')){cancel();return}if(e.key!=='Enter')return;var t=hit(e);if(!t)return;e.preventDefault();show(t.getAttribute('data-scr'))});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tag);else tag();})();
+</script>
 </body>
 </html>
