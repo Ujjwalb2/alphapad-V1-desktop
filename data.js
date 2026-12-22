@@ -29,7 +29,7 @@ var SOURCES = {
   sebi_edu:  { org: 'SEBI', name: 'SEBI investor education', what: 'Plain definitions behind the Learn ideas', when: 'Reference', url: 'https://investor.sebi.gov.in/' },
   ap_desk:   { org: 'AlphaPad', name: 'AlphaPad research desk', what: 'Trade calls, baskets and the IPO score. Our own research, labelled as ours', when: 'As published', url: 'https://dev.alphapad.in/dashboard' },
   ap_ed:     { org: 'AlphaPad', name: 'AlphaPad editorial desk', what: 'Plain-language brief and Learn ideas, written only from the sources above', when: 'Every trading day before 8 am', url: '' },
-  first:     { org: 'You', name: 'Your activity in AlphaPad', what: 'Streak, mornings done, ideas learned, reviews, badges and points', when: 'Live', url: '' },
+  first:     { org: 'You', name: 'Your activity in AlphaPad', what: 'Streak, mornings done, ideas learned and badges', when: 'Live', url: '' },
   broker:    { org: 'You', name: 'Your broker (read-only)', what: 'Your own trades for the Journal, fetched with your permission', when: 'After each trading day', url: '' }
 };
 
@@ -78,7 +78,6 @@ var AP = {
   /* quick hits: exchange filings and circulars only */
   hits: [
     { tag: 'Results', h: 'Garden Reach Shipbuilders: Q2 profit ₹171.98 crore', fig: '+11.8%', src: 'nse_ann' },
-    { tag: 'Results', h: 'Popular Vehicles: Q2 EBITDA ₹77.7 crore', fig: '+56.8%', src: 'bse_ann' },
     { tag: 'Company', h: 'JSW Steel: October crude steel output 25.73 lakh tonnes', fig: '+19%', src: 'nse_ann' },
     { tag: 'Rule change', h: 'Lot sizes changed for 34 F&O stocks: 27 bigger, 7 smaller', fig: 'From 28 Oct', src: 'nse_circ' },
     { tag: 'Expiry', h: 'Sensex weekly options expire today', fig: 'Today 3:30 pm', src: 'bse_exp' }
@@ -119,9 +118,9 @@ var AP = {
   filingsDate: '13 Nov',
 
   learn: [
-    { kind: 'Term of the day', t: 'Short covering', one: 'When traders who bet on a fall buy back to close those bets, that buying itself pushes prices up.',
-      eg: 'FIIs cut their net short index futures from about 2.4 lakh contracts to about 70,000.', src: ['nse_poi', 'sebi_edu'] },
-    { kind: 'Relation of the day', t: 'India VIX up with the market', one: 'India VIX measures how big the swings traders expect over the next 30 days. It usually falls when markets rise.',
+    { kind: 'Term of the day', t: 'Monthly business update', one: 'A short monthly filing of output, sales or orders that some companies make before their quarterly results.',
+      eg: 'JSW Steel’s October update: 25.73 lakh tonnes of crude steel, 19% more than a year earlier.', src: ['nse_ann', 'sebi_edu'] },
+    { kind: 'Relation of the day', t: 'Nifty and India VIX', one: 'India VIX measures how big the swings traders expect over the next 30 days. It usually falls when markets rise.',
       eg: 'On Wednesday both rose: Nifty +0.84%, India VIX +0.77% to 17.56. Traders still expect bigger moves ahead.', src: ['nse_vix', 'sebi_edu'] },
     { kind: 'Learning of the day', t: 'Broad rallies beat narrow ones', one: 'When smaller companies rise more than the big index, buying is spread widely, not just in a few heavyweights.',
       eg: 'Smallcap 100 +1.59% vs Nifty 50 +0.84%.', src: ['nse_idx', 'sebi_edu'] }

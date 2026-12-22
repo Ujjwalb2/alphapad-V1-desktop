@@ -121,11 +121,11 @@
   function landing() {
     var feats = [
       ['☀️', 'A 5-minute market morning', 'Yesterday’s close, what moved it and what to watch today, written in plain words. Read it or listen.'],
-      ['✅', 'A checklist that builds the habit', 'Pick what your morning covers. Finish it to keep your streak, earn badges and up to 7 free days a month.'],
+      ['✅', 'A checklist that builds the habit', 'Pick what your morning covers. Finish it, or tap Done for today, to keep your streak and earn badges.'],
       ['📈', 'Markets that matter', 'Indices, Nifty F&O levels, company filings, mutual funds and IPOs with the AlphaPad score.'],
       ['💡', 'Ideas from the research desk', 'AlphaPad trade calls with a track record that shows losses too, plus 3 short ideas to learn each day.'],
       ['📓', 'A journal that reviews you', 'Connect your broker read-only. Review each trade against your 5 plan rules and see your plan score.'],
-      ['🏆', 'Seasons and shoutouts', 'Points for habits, never for profit. A monthly season, tiers and a Monday shoutout.']
+      ['🏅', 'Streaks and badges', 'Rewards for habits, never for profit: a market-day streak, 8 badges and share cards.']
     ];
     var orgs = ['NSE', 'BSE', 'SEBI', 'RBI', 'MoSPI', 'AMFI', 'MCX'];
     var n = AP.indices;

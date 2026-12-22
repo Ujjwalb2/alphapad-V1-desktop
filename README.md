@@ -17,11 +17,11 @@ The AlphaPad UI we built earlier (the Idea B pages with a left sidebar), behind 
 - Mutual funds (`mutual-funds.html`): top Flexi Cap funds with 1Y/3Y/5Y returns, Plan a goal (8 goals with a monthly SIP planner), SIP calculator with a growth chart, a 25-year comparison, and Start a SIP (Springpad, AMFI ARN-256518).
 - Today: date hero, Listen, index tiles with sparklines, Coming up today, Spotlight (trade call, option chain, FII short covering, breadth, IPO), streak card.
 - Dashboard: Good morning, Trade calls, Markets, F&O levels, Today, Learning, Baskets, Journal, What’s happening, with screen presets.
-- Brief player on every page; rewards panel; share cards.
+- Brief player on every page; rewards panel (market-day streak and the 8 badges from the Badges sheet); a ✓ Done for today button after Learn; share cards (profile, badge, learning).
 
 Not in V1 (launch with the Screener in V1.1): Stock of the day, Movers, the market scan, Screener, streak freezes, the Pro lock.
 
-The brief, its audio (re-recorded, 4:12) and all market facts use only NSE, BSE, MCX, SEBI, RBI, MoSPI and AMFI. Data is the Wednesday 11 Nov 2026 snapshot; IPOs are samples.
+The brief, its audio (re-recorded, 3:49, in 10 chapters: Opening, Markets, the 5 top stories, Today, Term of the day, Sign-off) and all market facts use only NSE, BSE, MCX, SEBI, RBI, MoSPI and AMFI. Data is the Wednesday 11 Nov 2026 snapshot; IPOs are samples.
 
 ## Sources
 
@@ -52,7 +52,7 @@ Market facts come only from exchanges, regulators and government bodies. No brok
 | SEBI | [SEBI investor education](https://investor.sebi.gov.in/) | Plain definitions behind the Learn ideas | Reference |
 | AlphaPad | [AlphaPad research desk](https://dev.alphapad.in/dashboard) | Trade calls, baskets and the IPO score. Our own research, labelled as ours | As published |
 | AlphaPad | AlphaPad editorial desk | Plain-language brief and Learn ideas, written only from the sources above | Every trading day before 8 am |
-| You | Your activity in AlphaPad | Streak, mornings done, ideas learned, reviews, badges and points | Live |
+| You | Your activity in AlphaPad | Streak, mornings done, ideas learned and badges | Live |
 | You | Your broker (read-only) | Your own trades for the Journal, fetched with your permission | After each trading day |
 
 Prototype data: a snapshot of the Wednesday 11 Nov 2026 close (company filings from 13 Nov). IPOs are sample issues.

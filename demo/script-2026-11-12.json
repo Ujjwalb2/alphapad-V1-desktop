@@ -2,35 +2,68 @@
   "edition": 144,
   "date": "Thursday, 12 November 2026",
   "covers": "Wednesday 11 November 2026 trading session",
-  "voice": "macOS Rishi (en-IN)",
+  "voice": "Prototype stand-in: macOS Rishi (en-IN). Launch voice: Rahul Sir, speed 0.9x, stability 100%, similarity 100%, style 35%",
+  "duration": 228.55,
   "chapters": [
     {
-      "title": "Market in 30 seconds",
-      "text": "Good morning. This is AlphaPad Today, edition one forty four, for Thursday, the twelfth of November. Here is what happened in Wednesday's session, and what it means for you. Markets came back from the Diwali holiday in a good mood. The Sensex rose seven hundred and seventy three points, almost one per cent, to close at eighty one thousand, eight hundred and seventy nine. The Nifty gained two hundred and ten points, to end at twenty five thousand, two hundred and fifty five. Banks did the heavy lifting, and smaller companies did even better. Every number in this brief comes from the exchanges."
+      "title": "Opening",
+      "start": 0.0,
+      "length": 15.38,
+      "text": "Good morning. This is AlphaPad Today for Thursday, the twelfth of November. Markets bounced back after the Diwali break. Foreign investors bought in size, banks led, and smaller companies did better than the Nifty."
     },
     {
-      "title": "Foreign investors are back",
-      "text": "Story one. Foreign investors are back as buyers. According to the N S E's provisional figures, they bought about twelve thousand, five hundred and sixty three crore rupees more of Indian shares than they sold on Wednesday. Domestic institutions did the opposite, and sold about eight thousand four hundred crore, booking profits. So far in November, foreign investors have bought about sixty five thousand crore. What it means for you: when foreign money flows in, big banks and index heavyweights usually feel it first. If you invest through index funds, you are already riding it. No action needed."
+      "title": "Markets",
+      "start": 16.08,
+      "length": 45.54,
+      "text": "First, the markets. The Sensex rose about seven hundred and seventy three points, almost one per cent, to eighty one thousand, eight hundred and seventy nine. The Nifty gained about two hundred and ten points, to twenty five thousand, two hundred and fifty five. Seventy two of the Nifty one hundred stocks rose. P S U banks were the best sector, up almost three per cent, and I T was the weakest, down about half a per cent. The rupee was steady at about ninety three point eight to the dollar. M C X crude oil rose about one per cent. And India VIX, the market's fear gauge, edged up to about seventeen and a half."
     },
     {
-      "title": "FIIs cover their shorts",
-      "text": "Story two. Foreign funds have been closing their bets against the Nifty. N S E's participant data shows their net short position in Nifty futures fell from about two point four lakh contracts at the end of October, to about seventy thousand. When short sellers buy back, that buying itself lifts prices. This is called short covering. What it means for you: if you trade Nifty options, short covering can make up-moves sharper than usual."
+      "title": "JSW Steel's October steel output rises 19%",
+      "start": 62.32,
+      "length": 33.43,
+      "text": "Story one. J S W Steel made about twenty five point seven lakh tonnes of crude steel in October, nineteen per cent more than a year earlier. It reported this in its monthly update to the N S E. Steel output follows demand from building, roads and cars, so a rise like this suggests that demand is holding up. What it means for you: if you own a metals fund or J S W Steel shares, monthly output gives an early look at the quarter its next results will cover."
     },
     {
-      "title": "Banks lead the bounce",
-      "text": "Story three. Banks led the day. The Nifty P S U Bank index jumped two point nine four per cent, and the Nifty Bank index rose one point seven six per cent, to sixty thousand, seven hundred and ninety two. The Nifty I T index slipped about half a per cent. What it means for you: a rally led by banks usually reflects confidence in the economy and in loan growth. If your portfolio leans towards I T, you may have felt left out on Wednesday. That is normal. Sectors take turns."
+      "title": "Garden Reach Shipbuilders' quarterly profit rises 11.8%",
+      "start": 96.45,
+      "length": 22.23,
+      "text": "Story two. Garden Reach Shipbuilders, which builds ships for the Navy, made a profit of about one hundred and seventy two crore rupees in July to September, almost twelve per cent more than a year earlier. What it means for you: if you hold a defence fund, results like this show how its orders are turning into income."
     },
     {
-      "title": "Smaller companies beat the Nifty",
-      "text": "Story four. Smaller companies did better than the big index. The Nifty Smallcap one hundred rose one point five nine per cent, against zero point eight four per cent for the Nifty fifty. When small companies rise along with the big ones, buying is spread widely, and that usually makes a rally sturdier. One caution: the India VIX, the market's fear gauge, rose to seventeen point five six, even as the market went up. Traders still expect bigger swings ahead."
+      "title": "Northwind Logistics IPO subscribed 0.6 times on day 1",
+      "start": 119.38,
+      "length": 20.59,
+      "text": "Story three. The next three stories use sample companies for this demo. The Northwind Logistics I P O was subscribed about point six times on the first of its three days. What it means for you: if you are thinking of applying, read the risks section of the offer document before you bid."
     },
     {
-      "title": "Silver up, gold down",
-      "text": "Story five. Metals were mixed. On the M C X, silver rose about one per cent, to one lakh, eighty four thousand, five hundred and twenty five rupees a kilo. Gold slipped about half a per cent, to one lakh, thirty nine thousand, seven hundred and sixteen rupees for ten grams. Crude oil rose about one per cent. Both metals are still well below where they were a month ago. Since the ninth of October, gold is down almost eight per cent, and silver about eighteen per cent. What it means for you: if you are buying gold or silver for a wedding or a festival, remember that prices can swing a few per cent in a single day."
+      "title": "Aster Motors' quarterly profit rises 9%",
+      "start": 140.67,
+      "length": 16.48,
+      "text": "Story four. Aster Motors reported a nine per cent rise in its quarterly profit, after market hours on Wednesday. What it means for you: if you own carmaker shares, today's session is the market's first chance to react to these numbers."
     },
     {
-      "title": "Quick hits, term of the day, sign-off",
-      "text": "Quick hits, from company filings. Garden Reach Shipbuilders' quarterly profit rose about twelve per cent, to one hundred and seventy two crore rupees. J S W Steel produced nineteen per cent more crude steel in October than a year ago. And Popular Vehicles' operating profit jumped fifty seven per cent. Also note: lot sizes changed for thirty four F and O stocks from the twenty eighth of October. Today's term is short covering. When traders who bet on a fall buy back to close those bets, that buying itself pushes prices up. Coming up today: weekly Sensex options expire, and October's inflation numbers are out at four p m. That is your brief. The charts and the full calendar are on the Today tab. This is AlphaPad Today. See you tomorrow."
+      "title": "Meridian Cables wins a ₹620 crore power-grid order",
+      "start": 157.85,
+      "length": 15.56,
+      "text": "Story five. Meridian Cables has won a power grid order worth six hundred and twenty crore rupees. What it means for you: if you own power or capital goods funds, orders like this show where spending on the grid is going."
+    },
+    {
+      "title": "Today",
+      "start": 174.11,
+      "length": 19.2,
+      "text": "Now, today. The market opens at nine fifteen. Sensex weekly options expire at three thirty this afternoon. Kestrel Energy, a sample I P O, lists on the N S E and B S E. And October's C P I inflation figure is due at four in the afternoon."
+    },
+    {
+      "title": "Term of the day",
+      "start": 194.01,
+      "length": 20.25,
+      "text": "Today's term is monthly business update. It is a short monthly filing of output, sales or orders that some companies make before their quarterly results. J S W Steel's October update showed twenty five point seven three lakh tonnes of crude steel, nineteen per cent more than a year earlier."
+    },
+    {
+      "title": "Sign-off",
+      "start": 214.96,
+      "length": 13.59,
+      "text": "That's your brief. For live figures, Quick hits and today's three ideas, open AlphaPad. This brief is for information only, and is not investment advice. Thanks for listening."
     }
   ]
 }

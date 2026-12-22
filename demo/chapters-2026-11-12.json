@@ -1,33 +1,50 @@
 {
-  "duration": 262.8,
+  "duration": 228.55,
   "chapters": [
     {
-      "title": "Market in 30 seconds",
+      "title": "Opening",
       "start": 0.0
     },
     {
-      "title": "Foreign investors are back",
-      "start": 39.32
+      "title": "Markets",
+      "start": 16.08
     },
     {
-      "title": "FIIs cover their shorts",
-      "start": 78.41
+      "title": "JSW Steel's October steel output rises 19%",
+      "start": 62.32,
+      "story": 0
     },
     {
-      "title": "Banks lead the bounce",
-      "start": 107.06
+      "title": "Garden Reach Shipbuilders' quarterly profit rises 11.8%",
+      "start": 96.45,
+      "story": 1
     },
     {
-      "title": "Smaller companies beat the Nifty",
-      "start": 140.09
+      "title": "Northwind Logistics IPO subscribed 0.6 times on day 1",
+      "start": 119.38,
+      "story": 2
     },
     {
-      "title": "Silver up, gold down",
-      "start": 170.9
+      "title": "Aster Motors' quarterly profit rises 9%",
+      "start": 140.67,
+      "story": 3
     },
     {
-      "title": "Quick hits, term of the day, sign-off",
-      "start": 213.23
+      "title": "Meridian Cables wins a ₹620 crore power-grid order",
+      "start": 157.85,
+      "story": 4
+    },
+    {
+      "title": "Today",
+      "start": 174.11
+    },
+    {
+      "title": "Term of the day",
+      "start": 194.01
+    },
+    {
+      "title": "Sign-off",
+      "start": 214.96
     }
   ]
 }
