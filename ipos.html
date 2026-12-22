@@ -197,7 +197,7 @@ function report(x){return '<div class="rp"><div class="top">'+ring(x.sc,true)+'<
   '<div class="facts"><div><small>Issue size</small><b>'+E(x.size)+'</b></div><div><small>Price band</small><b>'+E(x.band)+'</b></div><div><small>Lot</small><b>'+E(x.lot)+'</b></div><div><small>Minimum</small><b>'+E(x.min)+'</b></div><div><small>Subscription</small><b>'+E(x.sub)+'</b></div></div>'+
   '<div class="eb">How we scored it</div><div class="bars">'+x.parts.map(function(p){return '<div><span>'+p[0]+'</span><i><em style="width:'+p[1]*10+'%"></em></i><b>'+p[1].toFixed(1)+'</b></div>'}).join('')+'</div>'+
   '<div class="gw"><div class="g"><h3>What looks good</h3><ul>'+x.good.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ul></div><div class="w"><h3>What to watch</h3><ul>'+x.watch.map(function(g){return '<li>'+E(g)+'</li>'}).join('')+'</ul></div></div>'+
-  '<p class="fine">Facts: SEBI offer documents (DRHP/RHP) and NSE/BSE issue pages. Score and notes: AlphaPad research desk, set before the issue opens. Sample IPO in this prototype. Not a recommendation to apply.</p></div>'}
+  '<p class="fine">Facts: SEBI offer documents (DRHP/RHP) and NSE/BSE issue pages. Score and notes: AlphaPad Research, set before the issue opens. Sample IPO in this prototype. Not a recommendation to apply.</p></div>'}
 function render(){var L=D.ipos.map(function(x,i){return [x,i]}).filter(function(q){return st.f==='all'||q[0].st===st.f});
   if(!L.some(function(q){return q[1]===st.sel})&&L.length)st.sel=L[0][1];
   var cnt=function(k){return D.ipos.filter(function(x){return x.st===k}).length};

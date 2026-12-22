@@ -1740,7 +1740,7 @@ function buildSpot(){
   var IC={sd:'<path d="m4 15 6-6 4 4 6-6"/><path d="M15 7h5v5"/>',vol:'<path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/>',br:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8z"/>',del:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',oi:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'};
   function rank(rows,mx,unit,col){return '<ol class="sv-rank '+col+'">'+rows.map(function(r,i){return '<li><span class="n">'+(i+1)+'</span><b>'+r[0]+'</b><span class="bar"><i style="width:'+(r[1]/mx*100).toFixed(0)+'%"></i></span><span class="v">'+r[1]+unit+'</span><em class="'+(r[2][0]==='+'?'u':'d')+'">'+r[2]+'</em></li>'}).join('')+'</ol>'}
   var S=[
-   {c:'t',ic:'sd',k:'Trade call · posted today',t:'SWIGGY',v:'Put spread',d:'Active',sub:'1 of 2 active calls from the AlphaPad desk. Expiry 23 Nov, medium risk.',
+   {c:'t',ic:'sd',k:'Trade call · posted today',t:'SWIGGY',v:'Put spread',d:'Active',sub:'1 of 2 active calls from AlphaPad Research. Expiry 23 Nov, medium risk.',
     viz:'<div class="sv-chips"><span>Entry<b>₹1.87</b></span><span>Target<b>₹5.80</b></span><span>Stop loss<b>₹0.25</b></span></div><div class="sv-chips"><span>Max profit<b>₹5,712</b></span><span>Max loss<b>₹3,413</b></span><span>Capital<b>₹21,000</b></span></div>',
     a:[['trade-calls.html','Open trade calls']]},
    {c:'a',ic:'oi',k:'Nifty option chain · expiry 17 Nov',t:'Max pain 25,100',v:'',d:'',sub:'Most put open interest at 25,000, most call open interest at 25,500. Spot 25,255.',
@@ -1879,7 +1879,7 @@ addEventListener('load',function(){var b=document.querySelector('.hero-main .lis
 addEventListener('DOMContentLoaded',function(){
   var BT='https://ujjwalb2.github.io/tradin-simulator/replay/',here=location.pathname.split('/').pop()||'idea-b.html';
   var G=[['Your day',[['idea-b.html','\u2600\uFE0F','Today','Good morning, brief and streak'],['idea-b-dashboard.html','\u25A6','Dashboard','Your cards and screens'],['idea-b-journal.html','\uD83D\uDCD3','Trade journal','P&L, plan score, day reviews'],['#rewards','\uD83C\uDF81','Rewards','Free days, badges and season'],['today-demo-2026-11-12.html#brief','\uD83D\uDCF0','Today\u2019s full brief','Read or listen, 4:23']]],
-    ['Trade',[['https://dev.alphapad.in/dashboard','\uD83C\uDFAF','Trade calls','Active calls from the desk'],['https://dev.alphapad.in/screener','\uD83D\uDD0D','Screener','Scan Nifty 500 stocks'],['https://dev.alphapad.in/option-studio','\uD83D\uDCC8','Option Studio','Option chain and strategies'],['https://dev.alphapad.in/baskets','\uD83E\uDDFA','Baskets','Ready-made stock baskets'],[BT,'\u23EA','Backtesting','Replay the market and test a strategy']]],
+    ['Trade',[['https://dev.alphapad.in/dashboard','\uD83C\uDFAF','Trade calls','Active calls from AlphaPad Research'],['https://dev.alphapad.in/screener','\uD83D\uDD0D','Screener','Scan Nifty 500 stocks'],['https://dev.alphapad.in/option-studio','\uD83D\uDCC8','Option Studio','Option chain and strategies'],['https://dev.alphapad.in/baskets','\uD83E\uDDFA','Baskets','Ready-made stock baskets'],[BT,'\u23EA','Backtesting','Replay the market and test a strategy']]],
     ['Learn',[['https://dev.alphapad.in/lms','\uD83C\uDF93','LMS','Courses and lessons']]]];
   var m=document.getElementById('apMenu');if(m){var theme=document.getElementById('themeBtn');
     m.classList.add('apm');m.innerHTML=G.map(function(g){return '<div class="apm-l">'+g[0]+'</div>'+g[1].map(function(x){var ext=/^https?:/.test(x[0]),cur=x[0].split('#')[0]===here;
@@ -2336,7 +2336,7 @@ renderToday();setInterval(renderToday,30000);
 
 /* ================= WHAT IS THIS? one short explainer per card ================= */
 const INFO=[
- ['.hg-tc .hc-head .eyebrow','Trade calls','Research calls from the AlphaPad desk. Each shows the option legs, entry, target, stop loss and last price, plus the payoff worked out from the legs and quantity: max profit, max loss, and capital (approximate margin needed). A ratio spread can lose more than it costs, so its max loss can read “unlimited”.','Source: AlphaPad Trade Calls · Prices are indicative'],
+ ['.hg-tc .hc-head .eyebrow','Trade calls','Research calls from AlphaPad Research. Each shows the option legs, entry, target, stop loss and last price, plus the payoff worked out from the legs and quantity: max profit, max loss, and capital (approximate margin needed). A ratio spread can lose more than it costs, so its max loss can read “unlimited”.','Source: AlphaPad Trade Calls · Prices are indicative'],
  ['.hg-fo .hc-head .eyebrow','F&O levels','From the live Nifty option chain for the nearest expiry, refreshed every 1–3 minutes from 9:15 am to 3:30 pm; outside those hours, the last close. Support is the strike with the most put OI near spot; resistance is the strike with the most call OI near spot. Max pain is the strike where option buyers as a whole would lose the most at expiry. Levels are a guide, not a forecast.','Source: NSE option chain, live in market hours · This demo shows the 11 Nov close'],
  ['.hg-c .hero-side .head .eyebrow','Markets','One month of daily closing values for the index you pick. India VIX measures expected volatility: when it rises, traders expect bigger swings, so it is shown in amber, not green. Breadth counts NSE stocks that rose versus fell.','Source: NSE daily index files and bhavcopy, 11 Nov close'],
  ['.mood-mini .head .eyebrow','Market mood','This is a demo score. The live version will combine market breadth, India VIX, FII/DII flows, momentum and sector participation, and this note will show each factor’s weight and today’s reading before launch.','Status: method under review'],
@@ -2396,7 +2396,7 @@ $('#ixSel').addEventListener('change',e=>ixDraw(+e.target.value));
 
 /* ================= TRADE CALLS: one call at a time, switches every 5 s ================= */
 const CALLS=[
- {n:'SWIGGY',k:'Put spread',when:'Posted today',meta:'Expiry 23 Nov · 1,825 qty · Medium risk',legs:[['b','PUT 185','₹4.22',1],['s','PUT 180','₹2.35',1]],lv:['₹1.87','₹5.80','₹0.25','₹1.92'],tflag:'Above this spread’s ₹5.00 maximum value. Being checked with the research desk.',mp:'₹5,712',ml:'₹3,413',cap:'₹21,000'},
+ {n:'SWIGGY',k:'Put spread',when:'Posted today',meta:'Expiry 23 Nov · 1,825 qty · Medium risk',legs:[['b','PUT 185','₹4.22',1],['s','PUT 180','₹2.35',1]],lv:['₹1.87','₹5.80','₹0.25','₹1.92'],tflag:'Above this spread’s ₹5.00 maximum value. Being checked.',mp:'₹5,712',ml:'₹3,413',cap:'₹21,000'},
  {n:'FEDERALBNK',k:'Call ratio spread 1:2',when:'Posted 11 Nov',meta:'Expiry 23 Nov · 2,500 qty/lot · High risk',legs:[['b','CALL 360','₹5.55',1],['s','CALL 380','₹1.40',2]],lv:['₹2.75','₹5.90','₹1.40','₹3.95'],mp:'₹43,125',ml:'Unlimited >397',mlx:1,cap:'₹1,14,000'}];
 let ti=0,tcHold=false;
 const rs=x=>parseFloat(String(x).replace(/[₹,]/g,''));
